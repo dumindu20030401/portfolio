@@ -1,3 +1,8 @@
+// Genuine portfolio work: status and scope notes distinguish implementation from design.
+// Replace empty demoUrl / githubUrl fields with your real links when available.
+// Local fallback remains visible without MongoDB.
+// Vite BASE_URL is "/" locally and "/portfolio/" on GitHub Pages
+// when vite.config.js sets the correct base for the deployment.
 const projectImage = (filename) => `${import.meta.env.BASE_URL}images/${filename}`;
 
 export const fallbackProjects = [
@@ -18,6 +23,7 @@ export const fallbackProjects = [
     "image": projectImage("campusstay-platform.jpg"),
     "imageAlt": "CampusStay student hostel booking dashboard concept with accommodation cards and map",
     "visual": "dashboard",
+    "imageKind": "concept",
     "demoUrl": "",
     "githubUrl": "",
     "order": 1
@@ -39,69 +45,73 @@ export const fallbackProjects = [
     "image": projectImage("network-traffic-triage.jpg"),
     "imageAlt": "Network traffic triage dashboard concept with packet charts and investigation alerts",
     "visual": "dashboard",
+    "imageKind": "concept",
     "demoUrl": "",
     "githubUrl": "",
     "order": 2
   },
   {
-    "slug": "mern-portfolio",
+    "slug": "quorumseat",
     "number": "03",
-    "title": "Personal Portfolio — React & MERN",
-    "description": "A responsive personal portfolio converted from HTML and CSS into reusable React components. An Express API and MongoDB support project information and contact submissions when the backend is running.",
-    "stack": "React, Vite, Node.js, Express, MongoDB",
-    "category": "Full Stack",
-    "status": "Personal project · In progress",
+    "title": "QuorumSeat — Distributed Reservation Platform",
+    "description": "A distributed seat reservation platform for exploring replicated state, majority-based decisions, leader elections and system behavior under controlled faults.",
+    "stack": "REST, Raft-style consensus, Lamport clocks, Replication",
+    "category": "Distributed Systems",
+    "status": "Academic distributed systems project",
     "highlights": [
-      "Organized the website into Home, About, Skills, Projects, Services, and Contact components.",
-      "Added interactive project filters, project-detail dialogs, responsive navigation, and skills displays.",
-      "Built an Express API with MongoDB models for portfolio projects and contact messages."
+      "Cluster command center for inspecting five independent replicas, observed leader, election term and commit index.",
+      "24-seat reservation interface with majority-committed operations and a strong-read control.",
+      "Fault laboratory for controlled node crashes, restarts, and timing or RPC fault experiments."
     ],
-    "scopeNote": "Database-backed features depend on a configured and running backend; this portfolio is still being refined.",
-    "image": projectImage("mern-portfolio.jpg"),
-    "imageAlt": "MERN portfolio website concept displayed on laptop and mobile with full-stack architecture",
-    "visual": "components",
+    "scopeNote": "Educational distributed systems prototype. The supplied screenshot shows the management connection is unreachable; successful reservations and fault recovery require running cluster services.",
+    "image": projectImage("projects/quorumseat.png"),
+    "imageAlt": "QuorumSeat command center showing cluster metrics, seat reservations and controlled fault laboratory",
+    "visual": "dashboard",
+    "imageKind": "screenshot",
     "demoUrl": "",
     "githubUrl": "",
     "order": 3
   },
   {
-    "slug": "react-portfolio-components",
+    "slug": "cybersentinel",
     "number": "04",
-    "title": "Responsive React UI Components",
-    "description": "Reusable interface components developed for my portfolio, including a mobile navigation menu, skill cards, progress indicators, project filters, carousel controls, and detail dialogs.",
-    "stack": "React, JSX, CSS, Responsive Design",
-    "category": "UI Components",
-    "status": "Frontend component work",
+    "title": "CyberSentinel — Cybersecurity Threat Detection & Incident Response",
+    "description": "A security operations dashboard for examining imported security telemetry, reviewing threat alerts, investigating incidents and summarizing network traffic.",
+    "stack": "Security analytics, Network traffic, Batch analysis, Incident response",
+    "category": "Cybersecurity",
+    "status": "Security operations demonstration",
     "highlights": [
-      "Implemented responsive navigation and accessible controls for smaller screens.",
-      "Created category filtering and carousel-style project browsing with React state.",
-      "Styled reusable skill cards, progress visuals, and project-detail overlays."
+      "Security overview with traffic activity, threat severity, incident counts and security log summaries.",
+      "Dedicated workspaces for alerts, incidents, network traffic, data ingestion and reports.",
+      "Access control and audit trail views for security operations workflows."
     ],
-    "scopeNote": "These components belong to the portfolio project; they are not a separate published component library.",
-    "image": projectImage("react-portfolio-components.jpg"),
-    "imageAlt": "React interface component gallery concept with buttons, forms, cards and charts",
-    "visual": "components",
+    "scopeNote": "The screenshot uses synthetic demonstration data and batch analysis. Alerts are investigation leads, not confirmed attacks. Live monitoring and AI-model performance have not been verified.",
+    "image": projectImage("projects/cybersentinel.png"),
+    "imageAlt": "CyberSentinel security overview with synthetic traffic records, alert severity chart and incident metrics",
+    "visual": "dashboard",
+    "imageKind": "screenshot",
     "demoUrl": "",
     "githubUrl": "",
     "order": 4
   },
   {
-    "slug": "html-css-portfolio",
+    "slug": "trustcert",
     "number": "05",
-    "title": "Responsive Portfolio — HTML & CSS",
-    "description": "The original multi-section personal website built with semantic HTML and CSS. It features a responsive layout, animated profile presentation, skills visualizations, and a project slider.",
-    "stack": "HTML, CSS, Responsive Layouts, CSS Animations",
-    "category": "Web Apps",
-    "status": "Earlier frontend version",
+    "title": "TrustCert — Digital Certificate Verification Platform",
+    "description": "A digital credential management and verification platform designed to help institutions issue signed certificates and check credential authenticity and status.",
+    "stack": "Ed25519, Digital signatures, Credential verification, Audit trails",
+    "category": "Digital Credentials",
+    "status": "Credential verification demonstration",
     "highlights": [
-      "Built Home, About, Skills, Portfolio, Services, and Contact sections in a single-page layout.",
-      "Created animated headings, a profile-image treatment, skill bars, and circular skill indicators.",
-      "Used CSS-based navigation and a project slider before converting the website to React."
+      "Institution dashboard displaying issued, valid and revoked credentials and verification checks.",
+      "Certificate issuance, public verification, issuer identity, team management and audit activity interfaces.",
+      "Ed25519 signature engine indicated by the application console, with credential status and verification outcome summaries."
     ],
-    "scopeNote": "This is the earlier static version of the same portfolio, not an unrelated commercial website.",
-    "image": projectImage("html-css-portfolio.jpg"),
-    "imageAlt": "Responsive HTML and CSS personal portfolio concept shown on laptop and smartphone",
+    "scopeNote": "Demonstration workspace; sample credentials are not accredited qualifications. Cryptographic implementation and verification security have not been independently audited.",
+    "image": projectImage("projects/trustcert.webp"),
+    "imageAlt": "TrustCert institution console showing credential issuance and verification status",
     "visual": "dashboard",
+    "imageKind": "screenshot",
     "demoUrl": "",
     "githubUrl": "",
     "order": 5

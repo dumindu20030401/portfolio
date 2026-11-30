@@ -1,0 +1,207 @@
+/* Animated navbar: additive styles for the existing src/styles.css.
+   Green accent matches the V4 Home section. No extra libraries. */
+.navbar.nav-animated {
+  --nav-accent: #7cf03d;
+  --nav-bg: rgba(24, 29, 36, 0.76);
+  visibility: visible;
+  opacity: 1;
+  animation: navEnter 680ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  background: var(--nav-bg);
+  backdrop-filter: blur(14px) saturate(145%);
+  -webkit-backdrop-filter: blur(14px) saturate(145%);
+  border-bottom: 1px solid rgba(124, 240, 61, 0.08);
+  transition: padding 340ms ease, background 340ms ease, box-shadow 340ms ease,
+    border-color 340ms ease;
+}
+
+.navbar.nav-animated.is-scrolled {
+  padding-top: 14px;
+  padding-bottom: 14px;
+  background: rgba(19, 24, 30, 0.94);
+  border-bottom-color: rgba(124, 240, 61, 0.20);
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.22);
+}
+
+@keyframes navEnter {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* A tiny brand glow that does not obscure or replace the original logo. */
+.navbar.nav-animated .nav-brand {
+  color: #fff;
+  position: relative;
+  display: inline-flex;
+  align-items: baseline;
+  line-height: 1.2;
+  white-space: nowrap;
+  transition: transform 260ms ease, text-shadow 260ms ease;
+}
+
+.navbar.nav-animated .nav-brand:hover {
+  transform: translateY(-2px);
+  text-shadow: 0 0 20px rgba(124, 240, 61, 0.22);
+}
+
+.navbar.nav-animated .nav-brand-dot {
+  color: var(--nav-accent);
+  text-shadow: 0 0 10px rgba(124, 240, 61, 0.48);
+  animation: navDotPulse 3.5s ease-in-out infinite;
+}
+
+@keyframes navDotPulse {
+  0%, 100% { opacity: 1; text-shadow: 0 0 10px rgba(124, 240, 61, 0.32); }
+  50% { opacity: .72; text-shadow: 0 0 20px rgba(124, 240, 61, 0.85); }
+}
+
+/* Staggered reveal on first load. */
+.navbar.nav-animated ul li {
+  animation: navLinkReveal 600ms cubic-bezier(.2,.8,.2,1) both;
+}
+.navbar.nav-animated ul li:nth-child(1) { animation-delay: 120ms; }
+.navbar.nav-animated ul li:nth-child(2) { animation-delay: 170ms; }
+.navbar.nav-animated ul li:nth-child(3) { animation-delay: 220ms; }
+.navbar.nav-animated ul li:nth-child(4) { animation-delay: 270ms; }
+.navbar.nav-animated ul li:nth-child(5) { animation-delay: 320ms; }
+.navbar.nav-animated ul li:nth-child(6) { animation-delay: 370ms; }
+
+@keyframes navLinkReveal {
+  from { opacity: 0; transform: translateY(-9px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.navbar.nav-animated ul li a {
+  color: #f0f2f5;
+  display: inline-flex;
+  align-items: center;
+  position: relative;
+  border-radius: 6px;
+  transition: color 260ms ease, transform 260ms ease, text-shadow 260ms ease;
+}
+.navbar.nav-animated ul li a:hover {
+  color: var(--nav-accent);
+  transform: translateY(-2px);
+  text-shadow: 0 0 16px rgba(124, 240, 61, 0.18);
+}
+.navbar.nav-animated ul li a.nav-active {
+  color: var(--nav-accent);
+}
+
+/* Smooth expanding underline with a faint illuminated edge. */
+.navbar.nav-animated ul li a::after {
+  height: 2px;
+  bottom: -4px;
+  background: linear-gradient(90deg, rgba(124, 240, 61, 0.5), #7cf03d, rgba(124, 240, 61, 0.5));
+  box-shadow: 0 0 10px rgba(124, 240, 61, 0.35);
+  transform-origin: center;
+  transition: width 330ms cubic-bezier(.22,1,.36,1);
+}
+.navbar.nav-animated ul li a:is(:hover, :focus-visible, .nav-active)::after {
+  width: 100%;
+}
+.navbar.nav-animated a:focus-visible,
+.nav-menu-toggle:focus-visible {
+  outline: 2px solid var(--nav-accent, #7cf03d);
+  outline-offset: 6px;
+}
+
+/* A subtle line indicating how far down the page the visitor has scrolled. */
+.navbar.nav-animated .nav-scroll-track {
+  position: absolute;
+  display: block;
+  pointer-events: none;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 2px;
+  background: transparent;
+  overflow: hidden;
+}
+.navbar.nav-animated .nav-scroll-progress {
+  display: block;
+  height: 100%;
+  width: 100%;
+  transform-origin: left center;
+  background: linear-gradient(90deg, #53b82c, #9dff6d);
+  box-shadow: 0 0 12px rgba(124, 240, 61, .5);
+}
+
+/* Mobile menu: smooth drawer, improved toggle tap feedback. */
+@media (max-width: 768px) {
+  .navbar.nav-animated,
+  .navbar.nav-animated.is-scrolled {
+    padding: 15px 5%;
+  }
+  .navbar.nav-animated ul {
+    right: 0;
+    width: min(78vw, 300px);
+    height: 100dvh;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateX(105%);
+    background: rgba(25, 32, 39, .98);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-left: 1px solid rgba(124, 240, 61, .14);
+    transition: transform 370ms cubic-bezier(.2,.8,.2,1), visibility 370ms;
+  }
+  .navbar.nav-animated.menu-open ul {
+    right: 0;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateX(0);
+  }
+  .navbar.nav-animated ul li {
+    animation: none;
+    width: 100%;
+    text-align: center;
+  }
+  .navbar.nav-animated ul li a {
+    display: block;
+    width: auto;
+    margin: 0 14px;
+    padding: 13px 18px;
+    color: #f0f2f5;
+    border-radius: 12px;
+  }
+  .navbar.nav-animated ul li a:is(:hover, :focus-visible, .nav-active) {
+    background: rgba(124, 240, 61, .09);
+    color: var(--nav-accent);
+    transform: none;
+  }
+  .navbar.nav-animated ul li a::after { display: none; }
+  .menu-toggle.nav-menu-toggle {
+    display: flex;
+    border-radius: 8px;
+    transition: transform 250ms ease;
+  }
+  .menu-toggle.nav-menu-toggle:hover { transform: scale(1.08); }
+  .menu-toggle.nav-menu-toggle span {
+    background: #d8ffe0;
+    box-shadow: 0 0 8px rgba(124, 240, 61, .12);
+  }
+  .nav-overlay.nav-animated-overlay {
+    background: rgba(0, 0, 0, .60);
+    backdrop-filter: blur(2px);
+    -webkit-backdrop-filter: blur(2px);
+    transition: opacity 350ms ease;
+  }
+}
+
+/* Accessibility: animations are optional; navigation always works. */
+@media (prefers-reduced-motion: reduce) {
+  .navbar.nav-animated,
+  .navbar.nav-animated .nav-brand-dot,
+  .navbar.nav-animated ul li {
+    animation: none !important;
+  }
+  .navbar.nav-animated,
+  .navbar.nav-animated .nav-brand,
+  .navbar.nav-animated ul li a,
+  .navbar.nav-animated ul li a::after,
+  .navbar.nav-animated ul,
+  .nav-menu-toggle,
+  .nav-animated-overlay {
+    transition: none !important;
+  }
+}
