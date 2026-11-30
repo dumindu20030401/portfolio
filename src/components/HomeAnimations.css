@@ -491,3 +491,264 @@
   .home.hero-enhanced .home-img .img-box,
   .home.hero-enhanced .hero-role { opacity: 1 !important; transform: none !important; }
 }
+
+/* --------------------------------------------------------------
+   Advanced motion: subtle, performance-conscious enhancements.
+   All effects are scoped to the Home section and need no packages.
+   -------------------------------------------------------------- */
+.home.hero-enhanced.hero-advanced {
+  --hero-pointer-x: 76%;
+  --hero-pointer-y: 46%;
+  --hero-pointer-opacity: 0;
+  --hero-tilt-x: 0deg;
+  --hero-tilt-y: 0deg;
+}
+
+/* Glow follows the pointer on desktop, without changing React state. */
+.home.hero-enhanced.hero-advanced .hero-pointer-glow {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: var(--hero-pointer-opacity);
+  background: radial-gradient(
+    circle 245px at var(--hero-pointer-x) var(--hero-pointer-y),
+    rgba(124, 240, 61, .12),
+    rgba(124, 240, 61, .035) 39%,
+    transparent 75%
+  );
+  transition: opacity .6s ease;
+}
+
+/* Slowly moving color fields, behind the content. */
+.home.hero-enhanced.hero-advanced .hero-aurora {
+  position: absolute;
+  width: min(40vw, 480px);
+  aspect-ratio: 1;
+  z-index: -1;
+  border-radius: 50%;
+  pointer-events: none;
+  filter: blur(75px);
+  opacity: .13;
+  animation: heroAuroraWander 16s ease-in-out infinite alternate;
+}
+.home.hero-enhanced.hero-advanced .hero-aurora-one {
+  top: 1%;
+  right: 6%;
+  background: #73ef51;
+}
+.home.hero-enhanced.hero-advanced .hero-aurora-two {
+  left: -17%;
+  bottom: -30%;
+  background: #20b579;
+  opacity: .09;
+  animation-delay: -8s;
+  animation-duration: 19s;
+}
+
+/* Small drifting dots; decorative, not interactive. */
+.home.hero-enhanced.hero-advanced .hero-particles {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.home.hero-enhanced.hero-advanced .hero-particles span {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #b5ff9d;
+  box-shadow: 0 0 10px rgba(124, 240, 61, .75);
+  opacity: 0;
+  animation: heroParticleLift 11s linear infinite;
+}
+.home.hero-enhanced.hero-advanced .hero-particles span:nth-child(1) { left: 8%; top: 82%; animation-delay: -2s; }
+.home.hero-enhanced.hero-advanced .hero-particles span:nth-child(2) { left: 27%; top: 93%; animation-delay: -8s; animation-duration: 14s; }
+.home.hero-enhanced.hero-advanced .hero-particles span:nth-child(3) { left: 48%; top: 80%; animation-delay: -5s; }
+.home.hero-enhanced.hero-advanced .hero-particles span:nth-child(4) { left: 61%; top: 89%; animation-delay: -10s; animation-duration: 13s; }
+.home.hero-enhanced.hero-advanced .hero-particles span:nth-child(5) { left: 77%; top: 75%; animation-delay: -3.5s; }
+.home.hero-enhanced.hero-advanced .hero-particles span:nth-child(6) { left: 91%; top: 96%; animation-delay: -7s; animation-duration: 17s; }
+.home.hero-enhanced.hero-advanced .hero-particles span:nth-child(7) { left: 37%; top: 67%; animation-delay: -11s; animation-duration: 16s; }
+.home.hero-enhanced.hero-advanced .hero-particles span:nth-child(8) { left: 85%; top: 62%; animation-delay: -4s; animation-duration: 12s; }
+
+/* Shimmered name underline stays much quieter than the headings. */
+.home.hero-enhanced.hero-advanced .hero-name-highlight {
+  position: relative;
+  display: inline-block;
+}
+.home.hero-enhanced.hero-advanced .hero-name-highlight::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -3px;
+  height: 2px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, transparent, #b6ff8f, transparent);
+  transform-origin: left;
+  animation: heroNameUnderline 5s ease-in-out infinite;
+}
+
+/* Small animated underline accompanies the current role. */
+.home.hero-enhanced.hero-advanced .hero-role {
+  padding-bottom: 2px;
+}
+.home.hero-enhanced.hero-advanced .hero-role::after {
+  content: "";
+  position: absolute;
+  height: 2px;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  border-radius: 2px;
+  background: var(--hero-accent);
+  box-shadow: 0 0 12px rgba(124, 240, 61, .35);
+  transform-origin: left;
+  animation: heroRoleUnderline 2.75s ease-in-out both;
+}
+
+/* Sweeping light across the two CTA buttons on hover. */
+.home.hero-enhanced.hero-advanced .hero-button {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.home.hero-enhanced.hero-advanced .hero-button::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 25%, rgba(255,255,255,.32) 48%, transparent 72%);
+  transform: translateX(-160%);
+  transition: transform .7s ease;
+  pointer-events: none;
+}
+@media (hover: hover) {
+  .home.hero-enhanced.hero-advanced .hero-button:hover::before {
+    transform: translateX(160%);
+  }
+}
+
+/* Animate each social icon into place in order. */
+.home.hero-enhanced.hero-advanced .hero-socials .social-icon {
+  animation: heroSocialPop .6s cubic-bezier(.22,1.3,.36,1) both;
+  animation-delay: calc(.6s + var(--social-index, 0) * .11s);
+}
+.home.hero-enhanced.hero-advanced .hero-socials a.social-icon:hover {
+  box-shadow: 0 0 0 6px rgba(124,240,61,.07), 0 0 22px rgba(124,240,61,.25);
+}
+
+/* Tilt wrapper + independent floating animation on the inner wrapper. */
+.home.hero-enhanced.hero-advanced .hero-tilt-layer {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: fit-content;
+  isolation: isolate;
+  z-index: 1;
+  transform: perspective(950px) rotateX(var(--hero-tilt-x)) rotateY(var(--hero-tilt-y));
+  transition: transform .5s cubic-bezier(.23,1,.32,1);
+  transform-style: preserve-3d;
+}
+.home.hero-enhanced.hero-advanced .hero-photo-float {
+  z-index: 1;
+}
+.home.hero-enhanced.hero-advanced .hero-orbit {
+  position: absolute;
+  inset: -8%;
+  border: 1px dashed rgba(124, 240, 61, .22);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+  animation: heroOrbitSpin 25s linear infinite;
+}
+.home.hero-enhanced.hero-advanced .hero-orbit::before,
+.home.hero-enhanced.hero-advanced .hero-orbit span {
+  content: "";
+  position: absolute;
+  top: 10%;
+  left: 17%;
+  height: 7px;
+  width: 7px;
+  border-radius: 50%;
+  background: #b1ff8e;
+  box-shadow: 0 0 13px rgba(124, 240, 61, .65);
+}
+.home.hero-enhanced.hero-advanced .hero-orbit span {
+  top: auto;
+  left: auto;
+  bottom: 10%;
+  right: 16%;
+  height: 4px;
+  width: 4px;
+  opacity: .7;
+}
+.home.hero-enhanced.hero-advanced .hero-orbit-inner {
+  inset: -3%;
+  border-color: rgba(124, 240, 61, .1);
+  border-style: solid;
+  animation-direction: reverse;
+  animation-duration: 34s;
+}
+.home.hero-enhanced.hero-advanced .hero-orbit-inner::before {
+  height: 4px;
+  width: 4px;
+  opacity: .5;
+}
+.home.hero-enhanced.hero-advanced .hero-portrait-panel { isolation: isolate; }
+
+@keyframes heroAuroraWander {
+  from { transform: translate3d(-15px,10px,0) scale(.92); }
+  to { transform: translate3d(40px,-28px,0) scale(1.07); }
+}
+@keyframes heroParticleLift {
+  0% { opacity: 0; transform: translateY(28px) scale(.8); }
+  14% { opacity: .5; }
+  82% { opacity: .45; }
+  100% { opacity: 0; transform: translateY(-180px) scale(1.2); }
+}
+@keyframes heroNameUnderline {
+  0%, 20%, 100% { transform: scaleX(.05); opacity: .1; }
+  50%, 65% { transform: scaleX(.95); opacity: .8; }
+}
+@keyframes heroRoleUnderline {
+  0% { transform: scaleX(0); opacity: 0; }
+  25%, 75% { transform: scaleX(1); opacity: .9; }
+  100% { transform: scaleX(0); opacity: 0; }
+}
+@keyframes heroSocialPop {
+  from { opacity: 0; transform: translateY(15px) scale(.75); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes heroOrbitSpin { to { transform: rotate(360deg); } }
+
+/* Mobile devices: keep the image and headline as the focal points. */
+@media (max-width: 800px) {
+  .home.hero-enhanced.hero-advanced .hero-aurora { width: 64vw; opacity: .08; }
+  .home.hero-enhanced.hero-advanced .hero-orbit { inset: -5%; }
+  .home.hero-enhanced.hero-advanced .hero-orbit-inner { inset: -1.5%; }
+}
+@media (max-width: 480px) {
+  .home.hero-enhanced.hero-advanced .hero-particles span:nth-child(n+5) { display: none; }
+  .home.hero-enhanced.hero-advanced .hero-orbit { inset: -3.5%; }
+  .home.hero-enhanced.hero-advanced .hero-orbit-inner { display: none; }
+}
+/* Visitors requesting reduced motion get an accessible, static layout. */
+@media (prefers-reduced-motion: reduce) {
+  .home.hero-enhanced.hero-advanced,
+  .home.hero-enhanced.hero-advanced *,
+  .home.hero-enhanced.hero-advanced *::before,
+  .home.hero-enhanced.hero-advanced *::after {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+  .home.hero-enhanced.hero-advanced .hero-particles,
+  .home.hero-enhanced.hero-advanced .hero-orbit,
+  .home.hero-enhanced.hero-advanced .hero-aurora,
+  .home.hero-enhanced.hero-advanced .hero-pointer-glow {
+    display: none;
+  }
+}

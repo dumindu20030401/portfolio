@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { socialLinks } from "../data/socialLinks";
 import "./HomeAnimations.css";
 
@@ -20,7 +20,7 @@ const socialIcons = {
   ),
 };
 
-function SocialLink({ label }) {
+function SocialLink({ label, index = 0 }) {
   const url = socialLinks[label];
   const icon = (
     <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
@@ -32,6 +32,7 @@ function SocialLink({ label }) {
     return (
       <span
         className="social-icon is-placeholder"
+        style={{ "--social-index": index }}
         title={`Add your ${label} URL in src/data/socialLinks.js`}
         aria-label={`${label} link not yet configured`}
       >
@@ -43,6 +44,7 @@ function SocialLink({ label }) {
   return (
     <a
       className="social-icon"
+      style={{ "--social-index": index }}
       href={url}
       target="_blank"
       rel="noopener noreferrer"
@@ -56,6 +58,7 @@ function SocialLink({ label }) {
 
 export default function Home() {
   const [roleIndex, setRoleIndex] = useState(0);
+  const heroRef = useRef(null);
 
   useEffect(() => {
     // Keep the role static if the visitor requests reduced motion.
@@ -66,9 +69,55 @@ export default function Home() {
     return () => window.clearInterval(timer);
   }, []);
 
+  useEffect(() => {
+    const hero = heroRef.current;
+    if (!hero) return;
+
+    // Mouse-only parallax. No tracking, dependencies, or React re-renders.
+    const canAnimate = window.matchMedia("(hover: hover) and (pointer: fine)").matches &&
+      !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!canAnimate) return;
+
+    let frame = 0;
+    const handlePointerMove = (event) => {
+      if (frame) window.cancelAnimationFrame(frame);
+      const bounds = hero.getBoundingClientRect();
+      const x = Math.max(0, Math.min(1, (event.clientX - bounds.left) / bounds.width));
+      const y = Math.max(0, Math.min(1, (event.clientY - bounds.top) / bounds.height));
+      frame = window.requestAnimationFrame(() => {
+        hero.style.setProperty("--hero-pointer-x", `${Math.round(x * 100)}%`);
+        hero.style.setProperty("--hero-pointer-y", `${Math.round(y * 100)}%`);
+        hero.style.setProperty("--hero-tilt-x", `${((0.5 - y) * 6).toFixed(2)}deg`);
+        hero.style.setProperty("--hero-tilt-y", `${((x - 0.5) * 7).toFixed(2)}deg`);
+        hero.style.setProperty("--hero-pointer-opacity", "1");
+        frame = 0;
+      });
+    };
+    const handlePointerLeave = () => {
+      if (frame) window.cancelAnimationFrame(frame);
+      frame = 0;
+      hero.style.setProperty("--hero-pointer-opacity", "0");
+      hero.style.setProperty("--hero-tilt-x", "0deg");
+      hero.style.setProperty("--hero-tilt-y", "0deg");
+    };
+    hero.addEventListener("pointermove", handlePointerMove, { passive: true });
+    hero.addEventListener("pointerleave", handlePointerLeave);
+    return () => {
+      if (frame) window.cancelAnimationFrame(frame);
+      hero.removeEventListener("pointermove", handlePointerMove);
+      hero.removeEventListener("pointerleave", handlePointerLeave);
+    };
+  }, []);
+
   return (
-    <section className="home hero-enhanced" id="home" aria-label="Introduction">
+    <section ref={heroRef} className="home hero-enhanced hero-advanced" id="home" aria-label="Introduction">
       <div className="hero-noise" aria-hidden="true" />
+      <div className="hero-pointer-glow" aria-hidden="true" />
+      <div className="hero-aurora hero-aurora-one" aria-hidden="true" />
+      <div className="hero-aurora hero-aurora-two" aria-hidden="true" />
+      <div className="hero-particles" aria-hidden="true">
+        {Array.from({ length: 8 }, (_, index) => <span key={index} />)}
+      </div>
 
       <div className="home-info">
         <div className="hero-eyebrow">
@@ -107,8 +156,8 @@ export default function Home() {
         </div>
 
         <div className="hero-socials" aria-label="Social media links">
-          {Object.keys(socialIcons).map((label) => (
-            <SocialLink key={label} label={label} />
+          {Object.keys(socialIcons).map((label, index) => (
+            <SocialLink key={label} label={label} index={index} />
           ))}
         </div>
       </div>
@@ -119,15 +168,19 @@ export default function Home() {
         <span className="hero-floating-tag hero-floating-tag-css" aria-hidden="true">HTML &amp; CSS</span>
         <span className="hero-floating-tag hero-floating-tag-js" aria-hidden="true">JavaScript</span>
 
-        <div className="hero-photo-float">
-          <div className="img-box">
-            <div className="img-item">
-              <img
-                src={`${baseUrl}images/home.jpg`}
-                alt="Dumindu Dinusara"
-                className="profile-image"
-                fetchPriority="high"
-              />
+        <div className="hero-tilt-layer">
+          <div className="hero-orbit hero-orbit-outer" aria-hidden="true"><span /></div>
+          <div className="hero-orbit hero-orbit-inner" aria-hidden="true"><span /></div>
+          <div className="hero-photo-float">
+            <div className="img-box">
+              <div className="img-item">
+                <img
+                  src={`${baseUrl}images/home.jpg`}
+                  alt="Dumindu Dinusara"
+                  className="profile-image"
+                  fetchPriority="high"
+                />
+              </div>
             </div>
           </div>
         </div>
@@ -140,3 +193,4 @@ export default function Home() {
     </section>
   );
 }
+
