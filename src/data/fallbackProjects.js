@@ -20,7 +20,7 @@ export const fallbackProjects = [
       "Started the PHP/MySQL application foundation using a local XAMPP-style development environment."
     ],
     "scopeNote": "Some features described here are designed requirements rather than completed application functionality.",
-    "image": projectImage("campusstay-platform.jpg"),
+    "image": projectImage("projects/campusstay-platform.webp"),
     "imageAlt": "CampusStay student hostel booking dashboard concept with accommodation cards and map",
     "visual": "dashboard",
     "imageKind": "concept",
@@ -42,7 +42,7 @@ export const fallbackProjects = [
       "Provides plain-English investigation suggestions and an exportable report for learning SOC-style triage."
     ],
     "scopeNote": "Anomalies are investigation leads, not automatic evidence of an attack or malware.",
-    "image": projectImage("network-traffic-triage.jpg"),
+    "image": projectImage("projects/network-traffic-triage.webp"),
     "imageAlt": "Network traffic triage dashboard concept with packet charts and investigation alerts",
     "visual": "dashboard",
     "imageKind": "concept",

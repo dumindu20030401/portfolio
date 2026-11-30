@@ -61,7 +61,9 @@ const focusAreas = [
 const selectedWork = [
   { name: 'CampusStay', type: 'Academic group project · In progress', description: 'Designing a platform for student accommodation, booking workflows, maintenance requests and meal subscriptions. My learning includes requirements, system modeling and PHP/MySQL development.' },
   { name: 'Network Traffic Triage Tool', type: 'Educational cybersecurity project', description: 'Exploring local analysis of Wireshark CSV exports to summarize network activity and highlight patterns worth investigating. Unusual traffic is not treated as proof of an attack.' },
-  { name: 'Personal Portfolio', type: 'Personal development project', description: 'Evolving a static website into a responsive React portfolio with reusable UI components, interactive animations and a MERN backend foundation.' },
+  { name: 'QuorumSeat', type: 'Academic distributed systems project', description: 'Exploring replicated seat reservations, majority-based decisions, leader elections and fault tolerance through a five-node educational cluster.' },
+  { name: 'CyberSentinel', type: 'Security operations demonstration', description: 'Analyzing imported security telemetry, reviewing threat alerts, investigating incidents and summarizing network activity using demonstration data.' },
+  { name: 'TrustCert', type: 'Credential verification demonstration', description: 'Exploring digitally signed certificate issuance, public authenticity and status verification, and institutional audit workflows.' },
 ];
 
 const approach = [
