@@ -24,7 +24,7 @@ const heroParticles = Array.from({ length: 96 }, (_, index) => {
     "--dot-y": `${(1 + 97 * fraction(n * 0.41421356237)).toFixed(2)}%`,
     "--dot-size": `${size}px`,
     "--dot-alpha": index % 9 === 0 ? 0.85 : index % 3 === 0 ? 0.62 : 0.36,
-    "--dot-color": index % 5 === 0 ? "#7de4c8" : "#b6f98a",
+    "--dot-color": index % 5 === 0 ? "#0db98b" : "#4aa60d",
     "--dot-duration": `${duration}s`,
     "--dot-delay": `${(-duration * fraction(n * 0.73205080757)).toFixed(2)}s`,
     "--dot-drift": `${(index % 2 ? 1 : -1) * (12 + index * 13 % 40)}px`,
@@ -586,6 +586,11 @@ export default function Home() {
       </div>
       <div className="hero-noise" aria-hidden="true" />
       <div className="hero-pointer-glow" aria-hidden="true" />
+      <div className="hero-eye-catch" aria-hidden="true">
+        <span className="hero-eye-orbit hero-eye-orbit-a"><i /></span>
+        <span className="hero-eye-orbit hero-eye-orbit-b"><i /></span>
+        <span className="hero-eye-orbit hero-eye-orbit-c"><i /></span>
+      </div>
       <div className="hero-aurora hero-aurora-one" aria-hidden="true" />
       <div className="hero-aurora hero-aurora-two" aria-hidden="true" />
       <div className="hero-particles" aria-hidden="true">
@@ -636,9 +641,7 @@ export default function Home() {
         <h1 className="hero-v11-aurora-name">
           <span className="hero-v11-name-first">Dumindu</span>{" "}<span className="hero-v11-name-last">Dinusara</span>
         </h1>
-        <div className="hero-v11-name-trace" aria-hidden="true"><i/><b/></div>
-
-        <h2 className="hero-role-line">
+  <h2 className="hero-role-line">
           I'm a <span key={roleIndex} className="hero-role">{roles[roleIndex]}</span>
         </h2>
 
