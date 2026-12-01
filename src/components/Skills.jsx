@@ -1,41 +1,63 @@
 import React from "react";
 import "./Skills.css";
 
-/**
- * Demo content based on the supplied reference screenshot.
- * IMPORTANT: Replace names, experience, proficiency labels and progress values
- * with your own accurate details before publishing this portfolio.
- * `progress` controls the illustrative meter (0–100). Experience years are not displayed.
- */
+// Suggested self-assessments. Review against your own experience before publishing.
+const levels = ["Applied in Projects", "Familiar", "Learning"];
+const item = (name, level, detail) => ({ name, level, detail });
 export const skillGroups = [
-  {
-    title: "Frontend Development",
-    skills: [
-      { name: "React.js", experience: "3+ years", level: "Expert", progress: 95, icon: "code" },
-      { name: "JavaScript", experience: "4+ years", level: "Expert", progress: 95, icon: "file" },
-      { name: "TypeScript", experience: "2+ years", level: "Advanced", progress: 80, icon: "type" },
-      { name: "Next.js", experience: "2+ years", level: "Advanced", progress: 80, icon: "zap" },
-      { name: "Tailwind CSS", experience: "3+ years", level: "Expert", progress: 95, icon: "palette" },
-    ],
-  },
-  {
-    title: "Backend & APIs",
-    skills: [
-      { name: "Node.js", experience: "2+ years", level: "Intermediate", progress: 66, icon: "server" },
-      { name: "REST APIs", experience: "3+ years", level: "Advanced", progress: 80, icon: "globe" },
-    ],
-  },
-  {
-    title: "Tools & Others",
-    skills: [
-      { name: "Git & GitHub", experience: "4+ years", level: "Advanced", progress: 80, icon: "git" },
-      { name: "Responsive Design", experience: "3+ years", level: "Expert", progress: 95, icon: "phone" },
-      { name: "Figma", experience: "2+ years", level: "Intermediate", progress: 66, icon: "figma" },
-      { name: "Vite", experience: "1+ years", level: "Advanced", progress: 80, icon: "rocket" },
-    ],
-  },
+  { id: "languages", title: "Programming Languages", icon: "code", subtitle: "The foundations of application logic and problem solving.", skills: [
+    item("JavaScript", levels[0], "React portfolio and local browser-based traffic analysis."),
+    item("PHP", levels[0], "CampusStay server-side workflows and MVC development."),
+    item("Python", levels[0], "Webots navigation and robotics programming."),
+    item("C", levels[1], "Data structures and university programming exercises."),
+    item("C++", levels[1], "Object-oriented programming and algorithm exercises."),
+    item("Java", levels[1], "Java and compiler practical activities."),
+    item("TypeScript", levels[2], "Building familiarity with typed JavaScript.") ] },
+  { id: "frontend", title: "Frontend Development", icon: "palette", subtitle: "Responsive, accessible and reusable interfaces.", skills: [
+    item("React.js", levels[0], "Reusable components in the personal portfolio."),
+    item("HTML & CSS", levels[0], "Responsive layouts and custom styling."),
+    item("Responsive Design", levels[0], "Desktop and mobile portfolio layouts."),
+    item("Next.js", levels[2], "Exploring React application frameworks."),
+    item("Tailwind CSS", levels[2], "Exploring utility-based styling.") ] },
+  { id: "backend", title: "Backend & APIs", icon: "server", subtitle: "Application logic, services and communication.", skills: [
+    item("Node.js", levels[0], "MERN portfolio backend foundation."),
+    item("Express.js", levels[0], "Portfolio API and contact-form backend."),
+    item("REST APIs", levels[0], "Frontend and backend integration in web projects.") ] },
+  { id: "database", title: "Database Technologies", icon: "database", subtitle: "Organizing, querying and managing application data.", skills: [
+    item("MySQL & SQL", levels[0], "CampusStay relational data and queries."),
+    item("MongoDB", levels[0], "Document database in the MERN portfolio foundation.") ] },
+  { id: "security", title: "Cybersecurity & Networking", icon: "shield", subtitle: "Security-aware development and network analysis.", skills: [
+    item("Wireshark", levels[0], "Packet captures and CSV traffic-triage workflows."),
+    item("OpenSSL", levels[1], "Certificate authority and cryptography lab activities."),
+    item("Network Fundamentals", levels[1], "Computer networks coursework and traffic analysis."),
+    item("Cybersecurity Fundamentals", levels[1], "Introductory courses and educational CTF activities."),
+    item("Incident Response", levels[2], "Exploring alert investigation and response workflows.") ] },
+  { id: "engineering", title: "Software Engineering Practices", icon: "workflow", subtitle: "Structured approaches to building maintainable software.", skills: [
+    item("Requirements Analysis", levels[0], "CampusStay requirements documentation."),
+    item("UML & System Modeling", levels[0], "Activity diagrams and system design."),
+    item("Data Structures & Algorithms", levels[1], "University problem-solving exercises."),
+    item("Clean Code & TDD", levels[1], "Software engineering coursework."),
+    item("Distributed Systems", levels[1], "Replication, consistency and fault-tolerance coursework.") ] },
+  { id: "tools", title: "Operating Systems & Tools", icon: "git", subtitle: "Everyday development, collaboration and testing tools.", skills: [
+    item("Git & GitHub", levels[0], "Version control and portfolio deployment."),
+    item("VS Code", levels[0], "Development environment for web projects."),
+    item("Vite", levels[0], "React portfolio development and production builds."),
+    item("Linux", levels[1], "Command-line and operating systems lab work."),
+    item("Windows", levels[0], "Local development and testing environment."),
+    item("Figma", levels[2], "Exploring interface design workflows.") ] },
 ];
-
+const descriptions = {
+  "Applied in Projects": "Used in a practical, academic or personal project.",
+  Familiar: "Practiced through coursework or hands-on exercises.",
+  Learning: "Currently exploring; no claim of independent mastery.",
+};
+const themeKey = "portfolio-home-aurora-theme";
+function readTheme() {
+  if (typeof window === "undefined") return "night";
+  const current = document.getElementById("home")?.getAttribute("data-home-theme");
+  if (current === "day" || current === "night") return current;
+  try { return localStorage.getItem(themeKey) === "day" ? "day" : "night"; } catch { return "night"; }
+}
 function SkillIcon({ name }) {
   const common = {
     width: 18,
@@ -70,127 +92,68 @@ function SkillIcon({ name }) {
       return <svg {...common}><path d="M12 12H8a3 3 0 0 1 0-6h4m0 6H8a3 3 0 0 0 0 6h4m0-6h4a3 3 0 1 0-3-3v9a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3h4a3 3 0 0 1 0 6h-4"/></svg>;
     case "rocket":
       return <svg {...common}><path d="M4 16c2-7 7-12 16-12 0 9-5 14-12 16l-2-4-2-2zM12 12h.01M6 18l-3 3M8 21l-1-4"/></svg>;
+    case "database":
+      return <svg {...common}><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0"/></svg>;
+    case "shield":
+      return <svg {...common}><path d="M12 3l8 3v6c0 5-4 8-8 10-4-2-8-5-8-10V6z"/><path d="m8 12 3 3 5-6"/></svg>;
+    case "workflow":
+      return <svg {...common}><rect x="8" y="2" width="8" height="6" rx="1"/><rect x="2" y="16" width="8" height="6" rx="1"/><rect x="14" y="16" width="8" height="6" rx="1"/><path d="M12 8v4H6v4M12 12h6v4"/></svg>;
     default:
       return <svg {...common}><path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg>;
   }
 }
 
-
-const accents = [
-  { label: '01 / INTERFACE', icon: 'code', subtitle: 'Responsive, expressive user interfaces', flow: ['Design', 'Component', 'Interface'] },
-  { label: '02 / CONNECTION', icon: 'server', subtitle: 'Connecting applications and data', flow: ['Request', 'API', 'Response'] },
-  { label: '03 / WORKFLOW', icon: 'git', subtitle: 'Tools for design, development and delivery', flow: ['Design', 'Build', 'Ship'] },
-];
-const names = skillGroups.flatMap(group => group.skills.map(skill => skill.name));
-const sparks = [[5,17],[12,65],[21,7],[28,84],[36,34],[43,93],[51,12],[62,74],[72,8],[81,48],[92,22],[96,85]];
-
-function pointerGlow(event, tilt = false) {
-  if (event.pointerType === 'touch') return;
-  const element = event.currentTarget;
-  const rect = element.getBoundingClientRect();
-  if (!rect.width || !rect.height) return;
-  const x = Math.max(0, Math.min(1, (event.clientX - rect.left) / rect.width));
-  const y = Math.max(0, Math.min(1, (event.clientY - rect.top) / rect.height));
-  element.style.setProperty('--gx', `${x * 100}%`);
-  element.style.setProperty('--gy', `${y * 100}%`);
-  if (tilt) {
-    element.style.setProperty('--rx', `${(0.5 - y) * 6}deg`);
-    element.style.setProperty('--ry', `${(x - 0.5) * 6}deg`);
-  }
-}
-function resetTilt(event) {
-  event.currentTarget.style.setProperty('--rx', '0deg');
-  event.currentTarget.style.setProperty('--ry', '0deg');
-}
-
-function SkillCard({ group, index }) {
-  const accent = accents[index];
-  return (
-    <div className="sg-frame sg-enter" style={{ '--delay': `${index * 100}ms` }} onPointerMove={event => pointerGlow(event, true)} onPointerLeave={resetTilt}>
-      <article className="sg-card">
-        <div className="sg-card-trace" aria-hidden="true" />
-        <div className="sg-card-shine" aria-hidden="true" />
-        <div className="sg-card-top">
-          <span className="sg-group-icon"><i aria-hidden="true"/><SkillIcon name={accent.icon}/></span>
-          <span className="sg-card-index">{accent.label}</span>
-          <span className="sg-count" aria-label={`${group.skills.length} technologies`}>{String(group.skills.length).padStart(2,'0')}</span>
-        </div>
-        <h3>{group.title}</h3>
-        <p className="sg-subtitle">{accent.subtitle}</p>
-        <div className="sg-items">
-          {group.skills.map((skill, i) => (
-            <div className="sg-skill" key={skill.name} style={{ '--row-delay': `${index * 110 + i * 85}ms` }}>
-              <div className="sg-skill-line">
-                <span className="sg-skill-icon"><SkillIcon name={skill.icon}/></span>
-                <span className="sg-name">{skill.name}</span>
-                <span className="sg-level">{skill.level}</span>
-              </div>
-              <div className="sg-meter" role="meter" aria-label={`${skill.name} illustrative proficiency`} aria-valuemin={0} aria-valuemax={100} aria-valuenow={skill.progress}>
-                <span className="sg-fill" style={{ width: `${skill.progress}%` }}><i aria-hidden="true"/></span>
-              </div>
-            </div>
-          ))}
-        </div>
-        <div className="sg-workflow" aria-hidden="true">
-          <span className="sg-micro">WORKFLOW</span>
-          <div className="sg-flow-nodes">{accent.flow.map((node, i) => [i > 0 ? <span key={`${node}-link`} className="sg-flow-link"><i/></span> : null, <span key={node} className="sg-node">{node}</span>])}</div>
-        </div>
-      </article>
-    </div>
-  );
+function SkillCard({ group, skills }) {
+  return <article className="sk6-card">
+    <div className="sk6-card-top"><span className="sk6-icon"><SkillIcon name={group.icon}/></span><span className="sk6-count">{skills.length} skills</span></div>
+    <h3>{group.title}</h3><p className="sk6-subtitle">{group.subtitle}</p>
+    <ul className="sk6-list">{skills.map(skill => <li key={skill.name}>
+      <div className="sk6-row"><strong>{skill.name}</strong><span className="sk6-level" data-level={skill.level}><i aria-hidden="true"/>{skill.level}</span></div>
+      <p>{skill.detail}</p>
+    </li>)}</ul>
+  </article>;
 }
 
 export default class Skills extends React.Component {
-  state = { entered: false, paused: false };
-  section = null;
-  observer = null;
-  setSection = element => { this.section = element; };
-
+  state = { theme: readTheme(), category: "all", level: "all", query: "", paused: false };
+  syncTheme = event => {
+    if (event.type === "storage" && event.key !== themeKey && event.key !== null) return;
+    const theme = event.type === "storage" ? (event.newValue === "day" ? "day" : "night") : ["day", "night"].includes(event.detail) ? event.detail : readTheme();
+    this.setState({ theme });
+  };
   componentDidMount() {
-    if (!this.section || typeof IntersectionObserver === 'undefined') return;
-    this.observer = new IntersectionObserver(entries => {
-      if (entries.some(entry => entry.isIntersecting)) {
-        this.setState({ entered: true });
-        this.observer?.disconnect();
-      }
-    }, { threshold: 0, rootMargin: '0px 0px 60px 0px' });
-    this.observer.observe(this.section);
+    window.addEventListener("portfolio-theme-change", this.syncTheme);
+    window.addEventListener("storage", this.syncTheme);
+    this.syncTheme({ type: "mount" });
   }
-  componentWillUnmount() { this.observer?.disconnect(); }
+  componentWillUnmount() {
+    window.removeEventListener("portfolio-theme-change", this.syncTheme);
+    window.removeEventListener("storage", this.syncTheme);
+  }
+  reset = () => this.setState({ category: "all", level: "all", query: "" });
   render() {
-    const { entered, paused } = this.state;
-  return (
-    <section id="skills" ref={this.setSection} aria-labelledby="sg-heading" className={`skills-green-v5${entered ? ' sg-entered' : ''}${paused ? ' sg-paused' : ''}`} onPointerMove={event => { if (!paused) pointerGlow(event); }}>
-      <div className="sg-scene" aria-hidden="true">
-        <div className="sg-orb sg-orb-one"/><div className="sg-orb sg-orb-two"/><div className="sg-grid-bg"/><div className="sg-cursor"/><div className="sg-beam"/>
-        <svg className="sg-circuit" viewBox="0 0 1200 800" preserveAspectRatio="none" focusable="false">
-          <path d="M0 135 H195 L260 200 H475 L550 125 H900 L955 180 H1200"/><path d="M0 570 H180 L265 485 H540 L625 570 H900 L975 495 H1200"/><path d="M100 0 V90 L155 145 M1050 800 V700 L1120 630 M770 0 V90 L840 160"/>
-          <circle cx="260" cy="200" r="4"/><circle cx="625" cy="570" r="4"/><circle cx="955" cy="180" r="4"/>
-        </svg>
-        {sparks.map(([x,y],i) => <i className="sg-spark" key={i} style={{ left: `${x}%`, top: `${y}%`, '--spark-delay': `${-i * 1.3}s` }}/>) }
-      </div>
-      <div className="sg-shell">
-        <div className="sg-top">
-          <span className="sg-kicker"><i/> TECHNICAL TOOLKIT <span> / 03</span></span>
-          <button type="button" className="sg-pause" aria-pressed={paused} onClick={() => this.setState(state => ({ paused: !state.paused }))}><span aria-hidden="true">{paused ? '▶' : 'Ⅱ'}</span>{paused ? 'Resume effects' : 'Pause effects'}</button>
+    const { theme, category, level, query, paused } = this.state;
+    const term = query.trim().toLowerCase();
+    const all = skillGroups.flatMap(group => group.skills);
+    const shown = skillGroups.filter(group => category === "all" || category === group.id).map(group => ({ ...group, skills: group.skills.filter(skill => (level === "all" || level === skill.level) && `${skill.name} ${skill.detail} ${group.title}`.toLowerCase().includes(term)) })).filter(group => group.skills.length);
+    const count = shown.reduce((sum, group) => sum + group.skills.length, 0);
+    return <section id="skills" className={`skills-toolkit-v6${paused ? " sk6-paused" : ""}`} data-skills-theme={theme} aria-labelledby="sk6-heading">
+      <div className="sk6-scene" aria-hidden="true"><div className="sk6-grid"/><div className="sk6-orb"/><svg viewBox="0 0 1200 480" preserveAspectRatio="none"><path d="M0 100H230L300 170H520L600 90H880L940 150H1200"/><path d="M0 370H150L240 290H430L510 370H760L820 310H1200"/></svg></div>
+      <div className="sk6-shell">
+        <div className="sk6-top"><span className="sk6-kicker"><i/> TECHNICAL TOOLKIT / 03</span><button type="button" className="sk6-small" aria-pressed={paused} onClick={() => this.setState(s => ({ paused: !s.paused }))}>{paused ? "▶ Resume effects" : "Ⅱ Pause effects"}</button></div>
+        <header className="sk6-header"><div><h2 id="sk6-heading">Skills that build.<br/><span>Knowledge in practice.</span></h2><p>My technical toolkit, organized around what I have applied, practiced and am continuing to learn. Experience matters more than arbitrary scores.</p></div>
+          <div className="sk6-summary"><span className="sk6-kicker">TOOLKIT OVERVIEW</span><div className="sk6-stat-grid"><div><strong>{String(skillGroups.length).padStart(2,"0")}</strong><span>Categories</span></div><div><strong>{all.length}</strong><span>Skills & tools</span></div></div><p>Always learning · Building through practice</p></div></header>
+        <div className="sk6-legend" aria-label="Experience level definitions">{levels.map(label => <div key={label}><span className="sk6-level" data-level={label}><i aria-hidden="true"/>{label}</span><p>{descriptions[label]}</p></div>)}</div>
+        <div className="sk6-filters"><div className="sk6-filter-top"><div><h3>Explore my toolkit</h3><p>Find a technology or filter by practical experience.</p></div><button className="sk6-small" type="button" onClick={this.reset}>Reset filters</button></div>
+          <div className="sk6-inputs"><label>Search skills<input type="search" value={query} onChange={e => this.setState({query:e.target.value})} placeholder="e.g. React, Linux, MySQL"/></label><label>Experience level<select value={level} onChange={e => this.setState({level:e.target.value})}><option value="all">All experience levels</option>{levels.map(label => <option key={label}>{label}</option>)}</select></label></div>
+          <div className="sk6-tabs" role="group" aria-label="Skill category">{[{id:"all",title:"All categories"}, ...skillGroups].map(group => <button key={group.id} type="button" aria-pressed={category === group.id} onClick={() => this.setState({category:group.id})}>{group.title}</button>)}</div>
+          <p className="sk6-results" role="status">Showing {count} of {all.length} skills across {shown.length} {shown.length === 1 ? "category" : "categories"}</p>
         </div>
-        <header className="sg-header sg-enter">
-          <div className="sg-heading-copy">
-            <h2 id="sg-heading">Skills that build.<br/><span>Technologies that connect.</span></h2>
-            <p>My toolkit for creating responsive interfaces, connecting applications through APIs, and turning ideas into working software.</p>
-            <div className="sg-header-meta"><span><strong>{String(skillGroups.length).padStart(2,'0')}</strong> skill groups</span><span><strong>{names.length}</strong> technologies</span><span className="sg-learning"><i/> Always learning</span></div>
-          </div>
-          <div className="sg-radar-panel" aria-hidden="true">
-            <div className="sg-radar"><div className="sg-radar-sweep"/><div className="sg-ring sg-ring-one"/><div className="sg-ring sg-ring-two"/><div className="sg-ring sg-ring-three"/><div className="sg-radar-center"><SkillIcon name="code"/><span>DEV</span></div><div className="sg-orbit-dot sg-dot-one"><i/></div><div className="sg-orbit-dot sg-dot-two"><i/></div></div>
-            <div className="sg-radar-caption"><span className="sg-micro">SKILL SYSTEM</span><strong>Explore · Create · Evolve</strong><div className="sg-signal">{[0,1,2,3,4,5,6,7,8].map(n => <i key={n} style={{ '--signal-delay': `${n * -0.15}s` }}/>)}</div></div>
-          </div>
-        </header>
-        <div className="sg-card-grid">{skillGroups.map((group,index) => <SkillCard key={group.title} group={group} index={index}/>)}</div>
-        <p className="sg-note">Illustrative proficiency levels · update these self-assessments before publishing.</p>
-        <div className="sg-marquee" aria-hidden="true"><div className="sg-ticker">{[0,1].map(copy => <div className="sg-ticker-loop" key={copy}>{names.map(name => <span key={name}><i/>{name}</span>)}</div>)}</div></div>
-        <div className="sg-footer"><span>BUILD / LEARN / IMPROVE</span><div><i/></div><a href="#projects">Explore my projects <span aria-hidden="true">↗</span></a></div>
+        <div className="sk6-card-grid">{shown.map(group => <SkillCard key={group.id} group={group} skills={group.skills}/>)}</div>
+        {!count && <div className="sk6-empty"><h3>No matching skills</h3><p>Try a different search or reset the filters.</p><button className="sk6-small" type="button" onClick={this.reset}>Show all skills</button></div>}
+        <p className="sk6-note">Experience labels are personal self-assessments, not certifications or measured proficiency scores.</p>
+        <div className="sk6-footer"><div><span className="sk6-kicker">FROM KNOWLEDGE TO PRACTICE</span><h3>See the skills in action.</h3><p>Explore the projects behind my learning journey.</p></div><a href="#projects">Explore my projects <span aria-hidden="true">↗</span></a></div>
       </div>
-    </section>
-  );
-}
+    </section>;
+  }
 }

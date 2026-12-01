@@ -3,28 +3,8 @@ import { fallbackProjects } from "../data/fallbackProjects";
 import "./Projects.css";
 import "./ProjectsAnimations.css";
 
-// Project data is provided by the API when available, with local fallback.
-// Legacy template records are ignored so generic or unsupported claims do not reappear.
-// Use the API during local development or when a production API URL is configured.
-// GitHub Pages hosts static files only, so use fallbackProjects when no API is set.
-const apiRoot = import.meta.env.VITE_API_URL || (import.meta.env.DEV ? "/api" : "");
+// The five curated local records are authoritative, including both link fields.
 const filters = ["All", "Web Apps", "Full Stack", "Distributed Systems", "Cybersecurity", "Digital Credentials", "UI Components"];
-const retiredSlugs = new Set(["mern-portfolio", "react-portfolio-components", "html-css-portfolio"]);
-const retiredTitles = new Set(["Personal Portfolio — React & MERN", "Responsive React UI Components", "Responsive Portfolio — HTML & CSS"]);
-
-function isRetiredProject(project) {
-  return retiredSlugs.has(project.slug) || retiredTitles.has(project.title);
-}
-
-function isUneditedTemplate(project) {
-  return (
-    (project.slug === "project-1" && project.title === "Frontend Web App") ||
-    (project.slug === "project-2" && project.title === "Backend & Data System") ||
-    (project.slug === "ui-component-example" && project.title === "UI Component Library (Sample)") ||
-    (project.slug === "mern-portfolio-example" && project.title === "MERN Portfolio Website")
-  );
-}
-
 function tagsFor(project) {
   if (Array.isArray(project.tags) && project.tags.length) return project.tags;
   return (project.stack || "").split(",").map(tag => tag.trim()).filter(Boolean);
@@ -34,21 +14,8 @@ function categoryFor(project) {
   return filters.includes(project.category) ? project.category : "Web Apps";
 }
 
-function normalizeProjects(apiProjects) {
-  // Curated local records are authoritative. Older API records must not
-  // restore the three retired portfolio entries or replace the supplied screenshots.
-  const projectMap = new Map(fallbackProjects.map(project => [project.slug, project]));
-  (Array.isArray(apiProjects) ? apiProjects : []).forEach(project => {
-    if (!project || !project.slug || isUneditedTemplate(project) || isRetiredProject(project)) return;
-    const knownProject = projectMap.get(project.slug);
-    projectMap.set(project.slug, knownProject ? {
-      ...project,
-      ...knownProject,
-      githubUrl: knownProject.githubUrl || project.githubUrl || "",
-      demoUrl: knownProject.demoUrl || project.demoUrl || "",
-    } : project);
-  });
-  return [...projectMap.values()]
+function normalizeProjects() {
+  return fallbackProjects
     .map(project => ({ ...project, category: categoryFor(project), tags: tagsFor(project) }))
     .sort((a, b) => (a.order ?? 99) - (b.order ?? 99));
 }
@@ -106,6 +73,63 @@ function MockPreview({ variant = "dashboard" }) {
   );
 }
 
+// Only absolute HTTP(S) website URLs are accepted. Empty or invalid URLs
+// render a disabled button instead of navigating to a placeholder.
+function websiteUrl(project) {
+  const value = typeof project.demoUrl === "string" ? project.demoUrl.trim() : "";
+  if (!/^https?:\/\//i.test(value)) return "";
+  try {
+    const url = new URL(value);
+    return ["http:", "https:"].includes(url.protocol) && url.hostname && !url.username && !url.password ? url.href : "";
+  } catch {
+    return "";
+  }
+}
+
+function WebsiteButton({ project }) {
+  const url = websiteUrl(project);
+  if (!url) return (
+    <button className="pv5-website-button is-pending" type="button" disabled
+      aria-label={`Website coming soon for ${project.title}`}>
+      <Icon name="globe" size={17}/> Website coming soon
+    </button>
+  );
+  return (
+    <a className="pv5-website-button" href={url} target="_blank" rel="noopener noreferrer"
+      aria-label={`Visit ${project.title} website (opens in a new tab)`}>
+      <Icon name="globe" size={17}/> Visit Website <Icon name="external" size={15}/>
+    </a>
+  );
+}
+
+// A repository link must point to an actual owner/repository path on GitHub.
+// Validation checks the URL format only, not whether the repository exists.
+function repositoryUrl(project) {
+  const value = typeof project.githubUrl === "string" ? project.githubUrl.trim() : "";
+  if (!/^https?:\/\//i.test(value)) return "";
+  try {
+    const url = new URL(value);
+    const parts = url.pathname.split("/").filter(Boolean);
+    return url.protocol === "https:" && ["github.com", "www.github.com"].includes(url.hostname) && !url.port && !url.username && !url.password && parts.length >= 2 ? url.href : "";
+  } catch { return ""; }
+}
+
+function GitHubButton({ project }) {
+  const url = repositoryUrl(project);
+  if (!url) return (
+    <button className="pv5-website-button pv5-github-button is-pending" type="button" disabled
+      aria-label={`GitHub repository coming soon for ${project.title}`}>
+      <Icon name="github" size={17}/> GitHub coming soon
+    </button>
+  );
+  return (
+    <a className="pv5-website-button pv5-github-button" href={url} target="_blank" rel="noopener noreferrer"
+      aria-label={`View ${project.title} GitHub repository (opens in a new tab)`}>
+      <Icon name="github" size={17}/> GitHub <Icon name="external" size={15}/>
+    </a>
+  );
+}
+
 function ProjectCard({ project, onDetails, paused, index = 0, number }) {
   // Move the decorative spotlight only; do not rerender React on mouse movement.
   function handlePointerMove(event) {
@@ -129,7 +153,6 @@ function ProjectCard({ project, onDetails, paused, index = 0, number }) {
   const image = project.image;
   const category = categoryFor(project);
   const tags = tagsFor(project);
-  const visualLabel = imageLabel(project);
   return (
     <article
       className="showcase-card"
@@ -141,21 +164,16 @@ function ProjectCard({ project, onDetails, paused, index = 0, number }) {
         <span className="pv3-image-scan" aria-hidden="true" />
         <span className="pv3-corners" aria-hidden="true"><i/><i/><i/><i/></span>
         {image ? (
-          <>
-            <img src={image} alt={project.imageAlt || project.title} loading="lazy" decoding="async" />
-            {visualLabel && (
-              <span className="showcase-visual-note">{visualLabel}</span>
-            )}
-          </>
+          <img src={image} alt={project.imageAlt || project.title} loading="lazy" decoding="async" />
         ) : (
-          <><MockPreview variant={project.visual || "dashboard"}/><span className="showcase-visual-note">Concept illustration</span></>
+          <MockPreview variant={project.visual || "dashboard"}/>
         )}
         <span className="showcase-category">{category}</span>
         <span className="pv3-card-number" aria-hidden="true">{String(number).padStart(2, "0")}</span>
         <div className="showcase-media-actions">
           <button type="button" className="showcase-action" onClick={() => onDetails(project)} aria-label={`View details about ${project.title}`} title="Project details"><Icon name="external"/></button>
-          {project.githubUrl && <a href={project.githubUrl} className="showcase-action" target="_blank" rel="noopener noreferrer" aria-label={`${project.title} GitHub repository`} title="GitHub source code"><Icon name="github"/></a>}
-          {project.demoUrl && <a href={project.demoUrl} className="showcase-action" target="_blank" rel="noopener noreferrer" aria-label={`${project.title} live demo`} title="Live demo"><Icon name="globe"/></a>}
+          {repositoryUrl(project) && <a href={repositoryUrl(project)} className="showcase-action" target="_blank" rel="noopener noreferrer" aria-label={`${project.title} GitHub repository`} title="GitHub source code"><Icon name="github"/></a>}
+          {websiteUrl(project) && <a href={websiteUrl(project)} className="showcase-action" target="_blank" rel="noopener noreferrer" aria-label={`${project.title} website (opens in a new tab)`} title="Visit website"><Icon name="globe"/></a>}
         </div>
       </div>
       <div className="showcase-card-body">
@@ -169,13 +187,14 @@ function ProjectCard({ project, onDetails, paused, index = 0, number }) {
           <span>{project.status || "Project overview"}</span>
         </div>
         <button className="pv3-details-button" type="button" onClick={() => onDetails(project)}>Explore project <Icon name="right" size={16}/></button>
+        <WebsiteButton project={project}/>
+        <GitHubButton project={project}/>
       </div>
     </article>
   );
 }
 
 export default function Projects() {
-  const [projects, setProjects] = useState(fallbackProjects);
   const [selectedFilter, setSelectedFilter] = useState("All");
   const [startIndex, setStartIndex] = useState(0);
   const [cardsPerPage, setCardsPerPage] = useState(3);
@@ -205,20 +224,6 @@ export default function Projects() {
   }, []);
 
   useEffect(() => {
-    // No backend on GitHub Pages: the five local projects remain visible.
-    if (!apiRoot) return;
-    const controller = new AbortController();
-    fetch(`${apiRoot}/projects`, { signal: controller.signal })
-      .then(response => {
-        if (!response.ok) throw new Error("Projects API unavailable");
-        return response.json();
-      })
-      .then(data => { if (Array.isArray(data) && data.length) setProjects(data); })
-      .catch(error => { if (error.name !== "AbortError") console.info("Showing portfolio projects without API."); });
-    return () => controller.abort();
-  }, []);
-
-  useEffect(() => {
     const updateColumns = () => setCardsPerPage(window.innerWidth <= 650 ? 1 : window.innerWidth <= 980 ? 2 : 3);
     updateColumns();
     window.addEventListener("resize", updateColumns);
@@ -244,7 +249,7 @@ export default function Projects() {
     setDetailProject(project);
   }
 
-  const allProjects = useMemo(() => normalizeProjects(projects), [projects]);
+  const allProjects = useMemo(() => normalizeProjects(), []);
   const availableFilters = filters.filter(filter => filter === "All" || allProjects.some(project => categoryFor(project) === filter));
   const filtered = useMemo(() => selectedFilter === "All" ? allProjects : allProjects.filter(project => categoryFor(project) === selectedFilter), [allProjects, selectedFilter]);
   const visibleCount = Math.min(cardsPerPage, filtered.length);
@@ -349,8 +354,8 @@ export default function Projects() {
             )}
             {detailProject.scopeNote && <p className="showcase-dialog-note">{detailProject.scopeNote}</p>}
             <div className="showcase-dialog-links">
-              {detailProject.demoUrl && <a href={detailProject.demoUrl} target="_blank" rel="noopener noreferrer">Live demo <Icon name="external" size={16}/></a>}
-              {detailProject.githubUrl && <a href={detailProject.githubUrl} target="_blank" rel="noopener noreferrer">GitHub <Icon name="github" size={16}/></a>}
+              <WebsiteButton project={detailProject}/>
+              <GitHubButton project={detailProject}/>
             </div>
           </div>
         </dialog>

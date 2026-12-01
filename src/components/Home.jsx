@@ -12,6 +12,27 @@ const codeExamples = [
 ];
 const technologies = ["React", "JavaScript", "Responsive UI", "Node.js", "MongoDB"];
 
+// Stable, evenly scattered points: no random changes during React renders.
+// The first visible subset also covers the full section on smaller screens.
+const heroParticles = Array.from({ length: 96 }, (_, index) => {
+  const n = index + 1;
+  const fraction = value => value % 1;
+  const size = index % 9 === 0 ? 4.5 : index % 3 === 0 ? 3 : 1.8;
+  const duration = 9 + (index * 7 % 15);
+  return {
+    "--dot-x": `${(2 + 96 * fraction(n * 0.61803398875)).toFixed(2)}%`,
+    "--dot-y": `${(1 + 97 * fraction(n * 0.41421356237)).toFixed(2)}%`,
+    "--dot-size": `${size}px`,
+    "--dot-alpha": index % 9 === 0 ? 0.85 : index % 3 === 0 ? 0.62 : 0.36,
+    "--dot-color": index % 5 === 0 ? "#7de4c8" : "#b6f98a",
+    "--dot-duration": `${duration}s`,
+    "--dot-delay": `${(-duration * fraction(n * 0.73205080757)).toFixed(2)}s`,
+    "--dot-drift": `${(index % 2 ? 1 : -1) * (12 + index * 13 % 40)}px`,
+    "--dot-lift": `${55 + index * 17 % 105}px`,
+  };
+});
+
+
 
 const socialIcons = {
   GitHub: (
@@ -156,9 +177,192 @@ function LogicLab() {
   );
 }
 
-function DigitalPlayground() {
+// Decorative, interactive generative art. No network or external animation library.
+const kineticModes = [
+  { id: "wave", label: "Wave", number: "01", title: "Rhythm in motion", detail: "Layered curves create a flowing digital landscape." },
+  { id: "orbit", label: "Orbit", number: "02", title: "Order in motion", detail: "Elliptical paths and orbiting points form a luminous system." },
+  { id: "mesh", label: "Mesh", number: "03", title: "Connected by design", detail: "A network of nodes sends light through connected paths." },
+];
+const meshPoints = [[55,128],[127,55],[158,204],[234,109],[302,44],[333,226],[418,138],[487,62],[555,212],[614,107],[665,160]];
+const meshEdges = [[0,1],[0,2],[1,2],[1,3],[2,3],[2,5],[3,4],[3,5],[3,6],[4,6],[4,7],[5,6],[5,8],[6,7],[6,8],[6,9],[7,9],[8,9],[8,10],[9,10]];
+function KineticCanvas({ motionOff }) {
+  const [mode, setMode] = useState("wave");
+  const [inView, setInView] = useState(true);
+  const canvasRef = useRef(null);
+  const active = kineticModes.find(item => item.id === mode);
+  useEffect(() => {
+    const element = canvasRef.current;
+    if (!element || typeof IntersectionObserver === "undefined") return;
+    const observer = new IntersectionObserver(([entry]) => setInView(entry.isIntersecting), { rootMargin: "120px" });
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, []);
+  return (
+    <section className="hero-v9-panel hero-v12-studio" aria-labelledby="hero-v12-title">
+      <div className="hero-v9-heading">
+        <p className="hero-v9-kicker"><i aria-hidden="true"/> 00 / KINETIC STUDIO</p>
+        <h2 id="hero-v12-title">Code meets <span>creative motion.</span></h2>
+        <p>An interactive study of geometry, rhythm and connected systems. Choose a visual mode and explore a little digital art.</p>
+      </div>
+      <div ref={canvasRef} className={`hero-v12-art${!inView || motionOff ? " is-still" : ""}`}>
+        <div className="hero-v12-art-header"><span><i aria-hidden="true"/> GENERATIVE CANVAS</span><span>MODE / {active.number}</span></div>
+        <div className="hero-v12-visual" key={mode}>
+          <svg viewBox="0 0 720 270" role="img" aria-label={`${active.label} abstract geometric animation`}>
+            <defs>
+              <linearGradient id="hero-v12-ink" x1="0" x2="1" y1="0" y2="1"><stop stopColor="#78ddc5"/><stop offset=".5" stopColor="#b6f98a"/><stop offset="1" stopColor="#e0ffc7"/></linearGradient>
+              <radialGradient id="hero-v12-glow"><stop stopColor="#b6f98a" stopOpacity=".15"/><stop offset="1" stopColor="#b6f98a" stopOpacity="0"/></radialGradient>
+            </defs>
+            <ellipse cx="360" cy="135" rx="315" ry="130" fill="url(#hero-v12-glow)"/>
+            <g className="hero-v12-grid" fill="none">{Array.from({length:19},(_,i)=><path key={`x${i}`} d={`M${i*40} 0V270`}/>)}{Array.from({length:8},(_,i)=><path key={`y${i}`} d={`M0 ${i*40}H720`}/>)}</g>
+            {mode === "wave" && <g fill="none" stroke="url(#hero-v12-ink)">
+              {Array.from({length:11},(_,i)=><path key={i} className="hero-v12-wave" style={{"--phase":i,"--wave-opacity":0.28+i*.06}} d={`M-20 ${60+i*14} C150 ${-35+i*16} 205 ${280-i*9} 360 ${135+i*3} S570 ${35+i*9} 740 ${115+i*10}`}/>)}
+              <path className="hero-v12-travel" d="M-20 130 C150 45 205 235 360 150 S570 80 740 165" pathLength="100"/>
+            </g>}
+            {mode === "orbit" && <g fill="none" stroke="url(#hero-v12-ink)">
+              <circle cx="360" cy="135" r="39" className="hero-v12-core"/><circle cx="360" cy="135" r="23" className="hero-v12-core inner"/>
+              {[[-26,190,76],[26,190,76],[0,253,103]].map(([angle,rx,ry],i)=><g key={i} transform={`rotate(${angle} 360 135)`}><ellipse cx="360" cy="135" rx={rx} ry={ry} className="hero-v12-orbit"/><ellipse cx="360" cy="135" rx={rx} ry={ry} pathLength="100" className="hero-v12-travel" style={{"--phase":i*2}}/></g>)}
+              <path d="M348 135h24M360 123v24" strokeWidth="1.6"/>
+            </g>}
+            {mode === "mesh" && <g fill="none" stroke="url(#hero-v12-ink)">
+              {meshEdges.map(([a,b],i)=><g key={i}><path className="hero-v12-edge" d={`M${meshPoints[a].join(" ")}L${meshPoints[b].join(" ")}`}/>{i%3===0&&<path className="hero-v12-travel" style={{"--phase":i*.3}} pathLength="100" d={`M${meshPoints[a].join(" ")}L${meshPoints[b].join(" ")}`}/>}</g>)}
+              {meshPoints.map(([x,y],i)=><g key={i}><circle className="hero-v12-node-ring" style={{"--phase":i*.4}} cx={x} cy={y} r="10"/><circle cx={x} cy={y} r="3" fill="#b6f98a" stroke="none"/></g>)}
+            </g>}
+          </svg>
+        </div>
+        <div className="hero-v12-art-footer">
+          <div aria-live="polite"><h3>{active.title}</h3><p>{active.detail}</p></div>
+          <div className="hero-v12-modes" role="group" aria-label="Kinetic canvas visual mode">
+            {kineticModes.map(item=><button type="button" key={item.id} aria-pressed={mode===item.id} onClick={()=>setMode(item.id)}>{item.label}</button>)}
+          </div>
+        </div>
+      </div>
+      <p className="hero-v12-caption">Original geometric illustrations · local visual simulation · use Pause effects to stop motion.</p>
+    </section>
+  );
+}
+
+const toolkit = [
+  { name:"React", type:"Frontend", detail:"Reusable components and responsive application interfaces." },
+  { name:"JavaScript", type:"Programming", detail:"Interactive interfaces, application logic and browser-based tools." },
+  { name:"HTML & CSS", type:"Frontend", detail:"Accessible page structure, layout and responsive styling." },
+  { name:"Node.js", type:"Backend", detail:"Server-side JavaScript and API development." },
+  { name:"PHP", type:"Backend", detail:"Server-side web applications and MVC architecture." },
+  { name:"MySQL", type:"Database", detail:"Relational data modeling and SQL queries." },
+  { name:"MongoDB", type:"Database", detail:"Document-based application data and backend integration." },
+  { name:"Git", type:"Development", detail:"Version control and collaborative development workflows." },
+  { name:"Linux", type:"Systems", detail:"Command-line tools, operating systems and practical labs." },
+  { name:"Wireshark", type:"Cybersecurity", detail:"Network packet inspection and educational traffic analysis." },
+  { name:"C / C++", type:"Programming", detail:"Algorithms, data structures and object-oriented programming." },
+];
+const TAU = Math.PI * 2;
+const radians = degrees => degrees * Math.PI / 180;
+function spherePoint(lat, lon, angle) {
+  const x = Math.cos(lat) * Math.sin(lon + angle);
+  const y = Math.sin(lat);
+  const z = Math.cos(lat) * Math.cos(lon + angle);
+  const tilt = .24;
+  return { x:180 + 124*x, y:170 - 124*(y*Math.cos(tilt)-z*Math.sin(tilt)), z:y*Math.sin(tilt)+z*Math.cos(tilt) };
+}
+function wirePath(points) {
+  return points.map((p,i)=>`${i ? 'L':'M'}${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(' ');
+}
+function TechnologyGlobe({ motionOff }) {
+  const [angle,setAngle] = useState(0);
+  const [selected,setSelected] = useState(0);
+  const [inView,setInView] = useState(false);
+  const [spin,setSpin] = useState(false);
+  const [visible,setVisible] = useState(() => typeof document === 'undefined' || !document.hidden);
+  const stage = useRef(null);
+  useEffect(()=>{
+    if (!stage.current) return;
+    if (typeof IntersectionObserver === 'undefined') { setInView(true); return; }
+    const observer = new IntersectionObserver(([entry])=>setInView(entry.isIntersecting),{threshold:.15});
+    observer.observe(stage.current); return ()=>observer.disconnect();
+  },[]);
+  useEffect(()=>{
+    const update=()=>setVisible(!document.hidden);
+    document.addEventListener('visibilitychange',update);
+    return ()=>document.removeEventListener('visibilitychange',update);
+  },[]);
+  useEffect(()=>{
+    if (motionOff || !spin || !inView || !visible) return;
+    // Slow, low-frequency rotation, limited to the visible globe.
+    const timer=window.setInterval(()=>setAngle(a=>(a+.009)%TAU),50);
+    return ()=>window.clearInterval(timer);
+  },[motionOff,spin,inView,visible]);
+  const nodes=toolkit.map((tech,i)=>{
+    const lat=Math.asin(1-2*(i+.5)/toolkit.length);
+    const lon=i*Math.PI*(3-Math.sqrt(5));
+    return {...spherePoint(lat,lon,angle),i,lat,lon,tech};
+  });
+  const wire=[];
+  for(let i=-3;i<=3;i++) {
+    const lat=radians(i*22.5);
+    wire.push(wirePath(Array.from({length:65},(_,j)=>spherePoint(lat,j*TAU/64,angle))));
+  }
+  for(let i=0;i<12;i++) {
+    const lon=i*TAU/12;
+    wire.push(wirePath(Array.from({length:33},(_,j)=>spherePoint(-Math.PI/2+j*Math.PI/32,lon,angle))));
+  }
+  function select(i) {
+    setSelected(i); setSpin(false);
+    const target=-nodes[i].lon;
+    setAngle(((target%TAU)+TAU)%TAU);
+  }
+  function rotate(delta) { setSpin(false); setAngle(a=>(a+delta+TAU)%TAU); }
+  return <section className="hero-v9-panel h16-tech" id="home-technology" aria-labelledby="h16-tech-title">
+    <div className="hero-v9-heading h16-section-heading"><span className="hero-v9-kicker">00 / TECHNOLOGY EXPLORER</span><h2 id="h16-tech-title">A world of <span>possibilities.</span></h2><p>Explore the languages, tools and systems I work with and continue to learn.</p></div>
+    <div className="h16-globe-layout">
+      <div className="h16-globe-stage" ref={stage}>
+        <svg viewBox="0 0 360 340" role="img" aria-label="Three-dimensional technology globe. Use the controls and technology buttons to explore.">
+          <defs><radialGradient id="h16-globe-fill" cx="34%" cy="28%"><stop stopColor="var(--h16-accent)" stopOpacity=".16"/><stop offset="1" stopColor="var(--h16-accent)" stopOpacity=".015"/></radialGradient></defs>
+          <circle cx="180" cy="170" r="150" className="h16-outer-ring"/><circle cx="180" cy="170" r="137" className="h16-outer-ring thin"/>
+          <circle cx="180" cy="170" r="124" fill="url(#h16-globe-fill)" stroke="var(--h16-line)"/>
+          <g fill="none" className="h16-wire">{wire.map((d,i)=><path key={i} d={d}/>)}</g>
+          {[...nodes].sort((a,b)=>a.z-b.z).map(n=><g key={n.i} opacity={n.z<0?.2:.95} className={selected===n.i?'h16-node selected':'h16-node'} onClick={()=>select(n.i)}>
+            <circle cx={n.x} cy={n.y} r={selected===n.i?12:8} className="h16-node-halo"/><circle cx={n.x} cy={n.y} r={selected===n.i?5:3.5} className="h16-node-core"/>
+            {n.z>=0&&selected===n.i&&<text x={Math.max(53,Math.min(307,n.x))} y={n.y-17} textAnchor="middle" className="h16-node-label">{n.tech.name}</text>}
+          </g>)}
+          <path d="M180 10v12M180 318v12M20 170h12M328 170h12" stroke="var(--h16-accent)" strokeWidth="1.5" opacity=".7"/>
+        </svg>
+        <div className="h16-globe-controls" role="group" aria-label="Globe rotation controls">
+          <button type="button" onClick={()=>rotate(-.45)} aria-label="Rotate globe left">←</button>
+          <button type="button" aria-pressed={spin&&!motionOff} disabled={motionOff} onClick={()=>setSpin(v=>!v)}>{motionOff?'Motion paused':spin?'Pause rotation':'Auto rotate'}</button>
+          <button type="button" onClick={()=>rotate(.45)} aria-label="Rotate globe right">→</button>
+        </div>
+        <label className="h16-range">Rotation <input type="range" min="0" max="360" step="1" value={Math.round(angle*180/Math.PI)%360} onChange={e=>{setSpin(false);setAngle(radians(Number(e.target.value)));}}/></label>
+      </div>
+      <div className="h16-tech-details">
+        <div className="h16-tech-readout" aria-live="polite"><span className="h16-kicker">{toolkit[selected].type} / {String(selected+1).padStart(2,'0')}</span><h3>{toolkit[selected].name}</h3><p>{toolkit[selected].detail}</p></div>
+        <div className="h16-tech-choices" role="group" aria-label="Choose a technology">{toolkit.map((tech,i)=><button key={tech.name} type="button" aria-pressed={selected===i} onClick={()=>select(i)}>{tech.name}</button>)}</div>
+        <p className="h16-muted h16-small">Select a technology to bring its node forward. Rotate the globe using the arrows or slider.</p><a className="h16-text-link" href="#skills">Explore my skills <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </section>;
+}
+
+function DigitalPlayground({ motionOff }) {
+  function scrollToTechnology() {
+    const target = document.getElementById("home-technology");
+    if (!target) return;
+    // Stay on Home: do not change location.hash or trigger main navigation.
+    const navbar = document.getElementById("navbar") || document.querySelector(".navbar");
+    const offset = Math.max(0, navbar?.getBoundingClientRect().bottom || 0) + 20;
+    const top = Math.max(0, window.scrollY + target.getBoundingClientRect().top - offset);
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top, behavior: motionOff || reduceMotion ? "instant" : "smooth" });
+  }
   return (
     <div className="hero-v9-extension">
+      <div className="h16-scroll-row">
+        <button className="h16-scroll" type="button" aria-controls="home-technology" onClick={scrollToTechnology}>
+          <span className="h16-mouse" aria-hidden="true"><i /></span>
+          <span>Scroll to explore<small>Technology Explorer</small></span>
+          <span className="h16-scroll-arrow" aria-hidden="true">↓</span>
+        </button>
+      </div>
+      <TechnologyGlobe motionOff={motionOff} />
+      <KineticCanvas motionOff={motionOff} />
       <section className="hero-v9-panel" aria-labelledby="hero-v9-playground-title">
         <div className="hero-v9-heading">
           <p className="hero-v9-kicker"><i aria-hidden="true"/> 01 / DIGITAL PLAYGROUND</p>
@@ -182,7 +386,25 @@ function DigitalPlayground() {
   );
 }
 
+// Set to "open" only when actively seeking an internship; "closed" hides the link.
+const internshipStatus = "enquire";
+const homeThemeKey = "portfolio-home-aurora-theme";
 export default function Home() {
+  const [homeTheme, setHomeTheme] = useState(() => {
+    try { return localStorage.getItem(homeThemeKey) === "day" ? "day" : "night"; }
+    catch { return "night"; }
+  });
+  useEffect(() => {
+    try { localStorage.setItem(homeThemeKey, homeTheme); } catch { /* Storage may be unavailable. */ }
+    window.dispatchEvent(new CustomEvent("portfolio-theme-change", { detail: homeTheme }));
+  }, [homeTheme]);
+  useEffect(() => {
+    const syncStoredTheme = event => {
+      if (event.key === homeThemeKey || event.key === null) setHomeTheme(event.newValue === "day" ? "day" : "night");
+    };
+    window.addEventListener("storage", syncStoredTheme);
+    return () => window.removeEventListener("storage", syncStoredTheme);
+  }, []);
   const [roleIndex, setRoleIndex] = useState(0);
   const [codeIndex, setCodeIndex] = useState(0);
   const heroRef = useRef(null);
@@ -229,6 +451,11 @@ export default function Home() {
 
     const portrait = hero.querySelector(".hero-portrait-panel");
     let frame = 0;
+    let activeCard = null;
+    const clearCard = () => {
+      if (activeCard) activeCard.style.removeProperty("--aurora-active");
+      activeCard = null;
+    };
     const handlePointerMove = (event) => {
       if (event.pointerType === "touch") return;
       if (frame) window.cancelAnimationFrame(frame);
@@ -249,10 +476,19 @@ export default function Home() {
           const angle = Math.atan2(dy, dx) * 180 / Math.PI + 90;
           hero.style.setProperty("--hero-v6-focus-angle", `${angle.toFixed(1)}deg`);
         }
+        const card = event.target instanceof Element ? event.target.closest(".hero-v9-terminal, .hero-v9-logic, .hero-v9-principle, .hero-v7-console, .hero-v12-art") : null;
+        if (card !== activeCard) { clearCard(); activeCard = card; }
+        if (card) {
+          const rect = card.getBoundingClientRect();
+          card.style.setProperty("--aurora-x", `${event.clientX - rect.left}px`);
+          card.style.setProperty("--aurora-y", `${event.clientY - rect.top}px`);
+          card.style.setProperty("--aurora-active", "1");
+        }
         frame = 0;
       });
     };
     const handlePointerLeave = () => {
+      clearCard();
       if (frame) window.cancelAnimationFrame(frame);
       frame = 0;
       hero.style.setProperty("--hero-pointer-opacity", "0");
@@ -301,6 +537,23 @@ export default function Home() {
     return () => cleanups.forEach((cleanup) => cleanup());
   }, [motionOff]);
 
+  useEffect(() => {
+    const hero = heroRef.current;
+    if (!hero || motionOff || typeof IntersectionObserver === "undefined") return;
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("hero-v11-arrived");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    hero.querySelectorAll(".hero-v9-panel").forEach(panel => {
+      if (!panel.classList.contains("hero-v11-arrived")) observer.observe(panel);
+    });
+    return () => observer.disconnect();
+  }, [motionOff]);
+
   // A small local ripple is added only when a visitor clicks a hero button.
   // It never blocks the link, and is automatically removed after animation.
   const rippleButton = (event) => {
@@ -318,7 +571,7 @@ export default function Home() {
   };
 
   return (
-    <section ref={heroRef} className={`home hero-enhanced hero-advanced hero-v3 hero-v4 hero-v5 hero-v6 hero-v7 hero-v8 hero-v9${motionOff ? " hero-motion-off" : ""}`} id="home" aria-label="Introduction">
+    <section ref={heroRef} className={`home hero-enhanced hero-advanced hero-v3 hero-v4 hero-v5 hero-v6 hero-v7 hero-v8 hero-v9 hero-v11 hero-v12 hero-v16${motionOff ? " hero-motion-off" : ""}`} id="home" data-home-theme={homeTheme} aria-label="Introduction">
       <div className="hero-v5-grid" aria-hidden="true" />
       <svg className="hero-v6-ribbons" viewBox="0 0 1200 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
         <g fill="none" stroke="currentColor" strokeWidth="1.2">
@@ -336,7 +589,7 @@ export default function Home() {
       <div className="hero-aurora hero-aurora-one" aria-hidden="true" />
       <div className="hero-aurora hero-aurora-two" aria-hidden="true" />
       <div className="hero-particles" aria-hidden="true">
-        {Array.from({ length: 8 }, (_, index) => <span key={index} />)}
+        {heroParticles.map((particle, index) => <span key={index} style={particle} />)}
       </div>
       <div className="hero-light-streaks" aria-hidden="true">
         <span /><span /><span />
@@ -359,6 +612,15 @@ export default function Home() {
         </circle>}
       </svg>
 
+      <div className="h16-topline">
+        <button className="h16-theme-toggle" type="button" aria-label="Day theme" aria-pressed={homeTheme === "day"} onClick={() => setHomeTheme(value => value === "day" ? "night" : "day")}>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" aria-hidden="true">
+            {homeTheme === "night" ? <g><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g> : <path d="M20.9 13.2A9 9 0 0 1 10.8 3.1 9 9 0 1 0 20.9 13.2Z"/>}
+          </svg>
+          <span>{homeTheme === "night" ? "Day mode" : "Night mode"}</span>
+        </button>
+      </div>
+
       <div className="home-info">
         <div className="hero-creative-label">
           <span className="hero-creative-chip" aria-hidden="true">
@@ -371,9 +633,10 @@ export default function Home() {
         </div>
 
         <p className="hero-greeting">Hi, I'm</p>
-        <h1>
-          <span className="hero-v5-name-word">Dumindu</span>{" "}<span className="hero-name-highlight hero-v5-name-word">Dinusara</span>
+        <h1 className="hero-v11-aurora-name">
+          <span className="hero-v11-name-first">Dumindu</span>{" "}<span className="hero-v11-name-last">Dinusara</span>
         </h1>
+        <div className="hero-v11-name-trace" aria-hidden="true"><i/><b/></div>
 
         <h2 className="hero-role-line">
           I'm a <span key={roleIndex} className="hero-role">{roles[roleIndex]}</span>
@@ -382,6 +645,12 @@ export default function Home() {
         <p className="hero-description">
           I’m a Computer Science undergraduate at UCSC, exploring full-stack development, responsive interfaces and cybersecurity. I enjoy turning ideas into practical software with thoughtful design and clean code.
         </p>
+
+        <aside className="h16-objective" aria-label="Career objective">
+          <p className="h16-kicker">CAREER OBJECTIVE</p>
+          <p>To grow as a software developer by building reliable, user-focused applications, strengthening my engineering skills and contributing to collaborative teams.</p>
+        </aside>
+        {internshipStatus !== "closed" && <a href="#contact" className="h16-availability"><i aria-hidden="true"/><span>{internshipStatus === "open" ? "Open to internship opportunities" : "Internship enquiries"}</span><span aria-hidden="true">↗</span></a>}
 
         <div className="hero-v8-focus-tags" aria-label="Technical interests">
           <span>Full-stack development</span><span>UI / UX</span><span>Cybersecurity</span>
@@ -505,11 +774,14 @@ export default function Home() {
         </div>
       </div>
 
-      <DigitalPlayground />
+      <DigitalPlayground motionOff={motionOff} />
+
+      {/* Decorative fade joins Home and About without blurring content. */}
+      <div className="hero-about-transition" aria-hidden="true" />
 
       <a className="hero-scroll-cue" href="#about">
         <span className="hero-scroll-line" aria-hidden="true" />
-        Scroll to explore
+        Continue to About
       </a>
     </section>
   );

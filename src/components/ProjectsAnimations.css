@@ -343,3 +343,61 @@
 /* V4 — show supplied dashboard screenshots without cutting off their edges. */
 #projects.showcase-v3 .showcase-media.pv4-screenshot img { object-fit: contain; object-position: center; background: #0d1713; }
 #projects.showcase-v3 .pv3-dialog-image.pv4-screenshot img { object-fit: contain; max-height: min(48vh, 420px); background: #0d1713; }
+
+
+/* V5 — website links, independent of the project details action. */
+#projects.showcase-v3 .pv5-website-button {
+  box-sizing: border-box;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  width: 100%;
+  min-height: 44px;
+  margin-top: 9px;
+  padding: 11px 13px;
+  border: 1px solid #b6f98a;
+  border-radius: 9px;
+  background: #b6f98a;
+  color: #142417;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 1.4;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background .25s ease, box-shadow .25s ease, transform .25s ease;
+}
+#projects.showcase-v3 .pv5-website-button svg { flex-shrink: 0; }
+#projects.showcase-v3 a.pv5-website-button:hover { background:#e0ffc7; color:#142417; box-shadow:0 0 20px #b6f98a35; transform:translateY(-2px); }
+#projects.showcase-v3 .pv5-website-button.is-pending {
+  background:#192a20;
+  color:#b3c9b7;
+  border-color:#b6f98a38;
+  cursor:not-allowed;
+  opacity:1;
+  box-shadow:none;
+}
+#projects.showcase-v3 .showcase-dialog-links .pv5-website-button { flex: 1 1 180px; width:auto; margin-top:0; }
+#projects.showcase-v3.pv3-paused a.pv5-website-button:hover { transform:none; }
+@media(prefers-reduced-motion:reduce) {
+  #projects.showcase-v3 .pv5-website-button { transition:none !important; }
+  #projects.showcase-v3 a.pv5-website-button:hover { transform:none; }
+}
+
+/* Restored V5 — secondary repository link, matching the website CTA. */
+#projects.showcase-v3 .pv5-github-button:not(.is-pending) {
+  background: #192a20;
+  color: #d6ffc1;
+  border-color: #b6f98a70;
+}
+#projects.showcase-v3 a.pv5-github-button:hover {
+  background: #b6f98a;
+  color: #142417;
+}
+#projects.showcase-v3 .pv5-website-button:focus-visible {
+  outline: 2px solid #e0ffc7;
+  outline-offset: 3px;
+}

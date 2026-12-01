@@ -1,13 +1,44 @@
 import React, { useState, useRef, useEffect } from "react";
 import "./ServicesAnimations.css";
 
+// Review the scope and technology list before publishing; tailor each engagement to your experience.
 const services = [
-  { id: "web-development", title: "Web Development", icon: "code", category: "BUILD / 01", description: "Responsive websites and practical web applications, built around clear interfaces, maintainable code, and a smooth user experience.", tags: ["Responsive web", "React", "Clean code"] },
-  { id: "graphic-design", title: "Graphic Design", icon: "pen", category: "CREATE / 02", description: "Thoughtful visual identities, logos, social media graphics, and digital assets that communicate ideas with clarity and consistency.", tags: ["Brand identity", "Visual assets", "Layout"] },
-  { id: "digital-marketing", title: "Digital Marketing", icon: "chart", category: "REACH / 03", description: "Support for building an online presence through content planning, basic SEO, social media design, and analytics-informed improvements.", tags: ["Content", "SEO", "Analytics"] },
-  { id: "ui-ux-design", title: "UI/UX & Responsive Design", icon: "layout", category: "DESIGN / 04", description: "Intuitive, accessible interfaces that adapt to different screens, with thoughtful navigation, visual hierarchy, and interaction design.", tags: ["UI/UX", "Accessibility", "Mobile-first"] },
-  { id: "backend-databases", title: "Backend & Database Integration", icon: "database", category: "CONNECT / 05", description: "Application APIs and database integrations that connect interfaces to data and support useful, reliable application features.", tags: ["REST APIs", "Databases", "Integration"] },
-  { id: "maintenance-optimization", title: "Website Maintenance & Optimization", icon: "tools", category: "REFINE / 06", description: "Ongoing improvements to existing websites through bug fixes, interface updates, accessibility checks, and front-end performance work.", tags: ["Debugging", "Performance", "Updates"] },
+  {
+    id: "web-development", title: "Web Development", icon: "code", category: "BUILD / 01",
+    description: "Build responsive websites and small web applications with clear navigation, reusable components and maintainable code.",
+    deliverables: ["Portfolio and informational websites", "Responsive pages and reusable components", "Static-site builds and deployment guidance"],
+    tags: ["React", "JavaScript", "HTML", "CSS", "Vite", "GitHub Pages"],
+  },
+  {
+    id: "graphic-design", title: "Digital Graphics & UI Assets", icon: "pen", category: "CREATE / 02",
+    description: "Create simple digital graphics and interface assets that fit a website's visual style, with a focus on clarity and consistency.",
+    deliverables: ["Website banners and simple visual assets", "Color and typography guidelines", "Basic interface layout concepts"],
+    tags: ["SVG", "CSS", "Figma (learning)"],
+  },
+  {
+    id: "data-visualization", title: "Data Dashboards & Visualization", icon: "chart", category: "ANALYZE / 03",
+    description: "Turn structured data into readable browser-based summaries and dashboards, using practical approaches from educational analytics and network traffic projects.",
+    deliverables: ["CSV-based data summaries and filters", "Charts and dashboard interfaces", "Local network-traffic analysis prototypes"],
+    tags: ["JavaScript", "HTML", "CSS", "SVG", "CSV", "Wireshark"],
+  },
+  {
+    id: "ui-ux-design", title: "UI/UX & Responsive Design", icon: "layout", category: "DESIGN / 04",
+    description: "Improve the structure and usability of web interfaces with responsive layouts, clear visual hierarchy and accessible interaction patterns.",
+    deliverables: ["Mobile, tablet and desktop layouts", "Navigation and component refinements", "Basic keyboard and readability checks"],
+    tags: ["React", "CSS Grid", "Flexbox", "HTML", "Figma (learning)"],
+  },
+  {
+    id: "backend-databases", title: "Backend & Database Integration", icon: "database", category: "CONNECT / 05",
+    description: "Connect web interfaces to APIs and databases for small applications, with an emphasis on understandable data models and maintainable application logic.",
+    deliverables: ["CRUD workflows and REST API integration", "Relational or document data models", "Form validation and basic access-control workflows"],
+    tags: ["PHP", "Node.js", "Express.js", "MySQL", "MongoDB", "REST APIs"],
+  },
+  {
+    id: "maintenance-optimization", title: "Website Maintenance & Optimization", icon: "tools", category: "REFINE / 06",
+    description: "Help improve existing small websites by investigating reproducible issues, updating components and checking responsiveness and frontend performance.",
+    deliverables: ["Bug fixes and interface updates", "Responsive layout and accessibility checks", "Build troubleshooting and deployment support"],
+    tags: ["Browser DevTools", "VS Code", "Git", "Vite", "JavaScript", "CSS"],
+  },
 ];
 
 function ServiceIcon({ type }) {
@@ -135,15 +166,59 @@ function ServiceCard({service, index, paused}) {
     <div className="sv4-card-top"><span>{service.category}</span><span className="sv4-card-dot" aria-hidden="true"/></div>
     <div className="sv4-art" aria-hidden="true"><TechnicalVisual type={service.icon}/><span className="sv4-scan"/><span className="sv4-art-corner"/></div>
     <div className="sv4-icon"><ServiceIcon type={service.icon}/></div>
-    <h3>{service.title}</h3><p>{service.description}</p>
-    <ul className="sv4-tags" aria-label="Service focus">{service.tags.map(tag=><li key={tag}>{tag}</li>)}</ul>
+    <h3>{service.title}</h3><p className="sv5-description">{service.description}</p>
+    <div className="sv5-deliverables">
+      <h4>What I can deliver</h4>
+      <ul>{service.deliverables.map(item=><li key={item}><span aria-hidden="true">✓</span><span>{item}</span></li>)}</ul>
+    </div>
+    <div className="sv5-stack">
+      <h4>Technologies & tools</h4>
+      <ul className="sv4-tags" aria-label={`${service.title} technologies and tools`}>{service.tags.map(tag=><li key={tag}>{tag}</li>)}</ul>
+    </div>
     <a className="sv4-link" href="#contact">Let's discuss <span aria-hidden="true">↗</span><span className="sv4-sr"> {service.title}</span></a>
   </article>;
 }
 
-const phases = [ ["01", "Discover", "Understand the goal"], ["02", "Design", "Shape the experience"], ["03", "Develop", "Build the solution"], ["04", "Refine", "Test and improve"] ];
+const phases = [
+  ["01", "Discover", "Understand your goals, users, requirements and constraints. Agree on a realistic scope before starting.", "Output: agreed requirements and scope"],
+  ["02", "Design", "Plan the layout, user flows and data structure. Choose suitable tools and review the proposed design.", "Output: design or implementation plan"],
+  ["03", "Develop", "Implement the agreed features in small, reviewable steps, with version control and basic validation.", "Output: working implementation"],
+  ["04", "Refine & hand over", "Check key workflows, responsive layouts and known issues. Address agreed feedback and provide setup or deployment notes.", "Output: reviewed build and handover notes"],
+];
+
+// Use the same storage key and event as the Home / About / Skills theme switch.
+const portfolioThemeKey = "portfolio-home-aurora-theme";
+function readPortfolioTheme() {
+  if (typeof window === "undefined") return "night";
+  const current = document.getElementById("home")?.getAttribute("data-home-theme");
+  if (current === "day" || current === "night") return current;
+  try { return window.localStorage.getItem(portfolioThemeKey) === "day" ? "day" : "night"; }
+  catch { return "night"; }
+}
+function usePortfolioTheme() {
+  const [theme, setTheme] = useState(readPortfolioTheme);
+  useEffect(() => {
+    const sync = event => {
+      if (event.type === "storage") {
+        if (event.key !== portfolioThemeKey && event.key !== null) return;
+        setTheme(event.newValue === "day" ? "day" : "night");
+      } else {
+        setTheme(event.detail === "day" || event.detail === "night" ? event.detail : readPortfolioTheme());
+      }
+    };
+    window.addEventListener("portfolio-theme-change", sync);
+    window.addEventListener("storage", sync);
+    setTheme(readPortfolioTheme());
+    return () => {
+      window.removeEventListener("portfolio-theme-change", sync);
+      window.removeEventListener("storage", sync);
+    };
+  }, []);
+  return theme;
+}
 
 export default function Services() {
+  const theme = usePortfolioTheme();
   const ref=useRef(null);
   const [paused,setPaused]=useState(false);
   const [entered,setEntered]=useState(false);
@@ -152,14 +227,15 @@ export default function Services() {
     const observer=new IntersectionObserver(entries=>{ if(entries.some(e=>e.isIntersecting)){setEntered(true);observer.disconnect();} },{threshold:0,rootMargin:"0px 0px -8% 0px"});
     observer.observe(ref.current); return ()=>observer.disconnect();
   },[]);
-  return <section ref={ref} id="services" className={`page-section service-section sv4${paused?" sv4-paused":""}${entered?" sv4-entered":""}`} aria-labelledby="services-title">
+  return <section ref={ref} id="services" data-services-theme={theme} className={`page-section service-section sv4${paused?" sv4-paused":""}${entered?" sv4-entered":""}`} aria-labelledby="services-title">
     <div className="sv4-backdrop" aria-hidden="true"><div className="sv4-grid"/><div className="sv4-aurora"/><svg className="sv4-circuits" viewBox="0 0 1200 800" preserveAspectRatio="none"><path d="M0 90H140L220 170H380L430 220H530M1200 125H1080L990 215H830M0 680H180L260 600H390M1200 710H1010L930 630H760"/><path d="M0 90H140L220 170H380L430 220H530M1200 125H1080L990 215H830M0 680H180L260 600H390M1200 710H1010L930 630H760" className="sv4-packets"/></svg>{Array.from({length:12},(_,i)=><i key={i} className="sv4-particle" style={{left:`${(i*37+7)%100}%`,top:`${(i*23+11)%100}%`,"--delay":`${-i*.7}s`}}/>)}</div>
     <div className="sv4-shell">
-      <header className="sv4-header"><div><div className="sv4-kicker"><i/> WHAT I OFFER / SERVICES</div><h2 id="services-title">Design with intention.<br/><span>Build with precision.</span></h2><p>From the first idea to the finishing touches, I bring design and development together to create useful digital experiences.</p><a className="sv4-primary" href="#contact">Discuss your project <span aria-hidden="true">↗</span></a></div>
-      <div className="sv4-console"><div className="sv4-console-top"><span><i/> SERVICE SYSTEM</span><span>06 MODULES</span></div><div className="sv4-core" aria-hidden="true"><span className="sv4-ring sv4-ring-a"/><span className="sv4-ring sv4-ring-b"/><span className="sv4-ring sv4-ring-c"/><span className="sv4-core-chip"><ServiceIcon type="code"/></span></div><div className="sv4-console-foot"><div><small>APPROACH</small><strong>Design + Engineering</strong></div><div className="sv4-wave" aria-hidden="true">{Array.from({length:12},(_,i)=><i key={i} style={{"--step":i,"--h":`${12+(i*13)%25}px`}}/>)}</div></div></div></header>
+      <header className="sv4-header"><div><div className="sv4-kicker"><i/> WHAT I OFFER / SERVICES</div><h2 id="services-title">Design with intention.<br/><span>Build with precision.</span></h2><p>I bring design and development together to build practical websites, small web applications and useful technical interfaces. Explore what I can deliver, the tools I use, and how I approach each engagement.</p><a className="sv4-primary" href="#contact">Discuss your project <span aria-hidden="true">↗</span></a></div>
+      <div className="sv4-console"><div className="sv4-console-top"><span><i/> SERVICE SYSTEM</span><span>{String(services.length).padStart(2,"0")} MODULES</span></div><div className="sv4-core" aria-hidden="true"><span className="sv4-ring sv4-ring-a"/><span className="sv4-ring sv4-ring-b"/><span className="sv4-ring sv4-ring-c"/><span className="sv4-core-chip"><ServiceIcon type="code"/></span></div><div className="sv4-console-foot"><div><small>APPROACH</small><strong>Design + Engineering</strong></div><div className="sv4-wave" aria-hidden="true">{Array.from({length:12},(_,i)=><i key={i} style={{"--step":i,"--h":`${12+(i*13)%25}px`}}/>)}</div></div></div></header>
       <div className="sv4-sectionbar"><div><span>01 — CAPABILITIES</span><h3>How I can help</h3></div><button type="button" className="sv4-pause" aria-pressed={paused} onClick={()=>setPaused(p=>!p)}>{paused?"▶ Resume effects":"Ⅱ Pause effects"}</button></div>
       <div className="sv4-cards">{services.map((service,index)=><ServiceCard key={service.id} service={service} index={index} paused={paused}/>)}</div>
-      <div className="sv4-process"><div className="sv4-process-head"><span>02 — WORKFLOW</span><h3>From concept to creation</h3></div><ol>{phases.map(([number,title,desc],i)=><li key={number} style={{"--step":i}}><span className="sv4-step">{number}</span><strong>{title}</strong><small>{desc}</small></li>)}</ol></div>
+      <div className="sv5-scope"><div><span className="sv5-eyebrow">PRACTICAL SCOPE</span><h3>Good work starts with a clear agreement.</h3><p>As a developing software engineer, I focus on manageable projects that match my current skills. We can discuss the requirements, deliverables and limitations before committing to the work.</p></div><a className="sv4-primary" href="#contact">Discuss requirements <span aria-hidden="true">↗</span></a></div>
+      <div className="sv4-process"><div className="sv4-process-head"><span>02 — WORKFLOW</span><h3>From concept to creation</h3></div><ol>{phases.map(([number,title,desc,output],i)=><li key={number} style={{"--step":i}}><span className="sv4-step">{number}</span><strong>{title}</strong><small>{desc}</small><span className="sv5-output">{output}</span></li>)}</ol></div>
     </div>
   </section>;
 }

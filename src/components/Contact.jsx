@@ -1,8 +1,50 @@
 import React, { useEffect, useRef, useState } from "react";
 import "./ContactAnimations.css";
 
-// Keep the existing API behavior. VITE_API_URL can point to a hosted Express API.
-const apiRoot = import.meta.env.VITE_API_URL || "/api";
+import { socialLinks } from "../data/socialLinks";
+import { contactConfig } from "../data/contactConfig";
+
+// Formspree handles email notifications on static hosting after recipient verification.
+const formEndpoint = (import.meta.env.VITE_CONTACT_FORM_URL || contactConfig.formEndpoint || "").trim();
+const emailConfigured = /^https:\/\/formspree\.io\/f\/[a-zA-Z0-9]+\/?$/.test(formEndpoint);
+const profiles = [
+  { name: "LinkedIn", url: socialLinks.LinkedIn || "https://www.linkedin.com/in/dumindu-dinusara-9627b437b/", symbol: "in" },
+  { name: "GitHub", url: socialLinks.GitHub || "https://github.com/dumindu20030401", symbol: "github" },
+];
+const footerLinks = ["Home", "About", "Skills", "Projects", "Services", "Contact"];
+
+// Stable decorative geometry: no timers, random values or React re-renders.
+const contactBackgroundDots = Array.from({length: 60}, (_, i) => {
+  const n = i + 1;
+  const duration = 9 + (i * 7 % 13);
+  return {
+    left: `${(2 + 96 * (n * 0.61803398875 % 1)).toFixed(2)}%`,
+    top: `${(2 + 96 * (n * 0.41421356237 % 1)).toFixed(2)}%`,
+    "--dot-size": `${i % 10 === 0 ? 4.5 : i % 3 === 0 ? 3 : 1.8}px`,
+    "--dot-duration": `${duration}s`,
+    "--dot-delay": `${(-duration * (n * 0.73205080757 % 1)).toFixed(2)}s`,
+    "--dot-drift": `${(i % 2 ? 1 : -1) * (12 + i * 7 % 36)}px`,
+    "--dot-lift": `${25 + i * 11 % 75}px`,
+    "--dot-opacity": i % 10 === 0 ? .8 : i % 3 === 0 ? .6 : .36,
+  };
+});
+const contactCircuitPaths = [
+  "M0 90H135L215 170H370L435 235H520",
+  "M1200 100H1050L965 185H850",
+  "M0 715H185L260 640H390",
+  "M1200 770H1050L960 680H815",
+  "M0 330H80L150 260H260",
+  "M1200 360H1135L1080 300H990L940 350H855",
+  "M0 510H110L175 570H300L350 520H430",
+  "M1200 570H1090L1025 510H935",
+  "M0 850H110L160 800H245",
+  "M1200 850H1135L1075 800H975",
+];
+
+
+function scrollToContactTop() {
+  document.getElementById("contact")?.scrollIntoView({behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start"});
+}
 const initialForm = {
   fullName: "",
   email: "",
@@ -19,12 +61,12 @@ const details = [
   },
   {
     label: "Email",
-    value: "dumindudinusara2003@gmail.com",
+    value: contactConfig.email,
     icon: "email",
   },
   {
-    label: "Address",
-    value: "10A, Kamburupitiya, Matara, Sri Lanka.",
+    label: "Location",
+    value: contactConfig.location,
     icon: "location",
   },
 ];
@@ -53,7 +95,7 @@ function ContactIcon({ icon }) {
 
 // A decorative communication diagram, not a live network monitor.
 function SignalConsole({ sending, notice, completed }) {
-  const label = sending ? "Sending message" : notice?.type === "success" ? "Message received" : notice?.type === "error" ? "Delivery failed" : completed === 4 ? "Ready to send" : "Draft in progress";
+  const label = sending ? "Sending message" : notice?.type === "success" ? "Message accepted" : notice?.type === "error" ? "Submission failed" : completed === 4 ? "Ready to send" : "Draft in progress";
   return <div className="cv4-console">
     <div className="cv4-console-top"><span><i/> COMMUNICATION INTERFACE</span><span>CH / 01</span></div>
     <svg className="cv4-diagram" viewBox="0 0 360 176" aria-hidden="true" focusable="false">
@@ -111,7 +153,6 @@ function TechnicalPortrait({ original, onToggle, onPointerMove }) {
       <p>Thanks for exploring my portfolio. I enjoy connecting technology, creativity, and problem-solving to build meaningful digital experiences.</p>
       <div className="cv4-portrait-name"><strong>Dumindu Dinusara</strong><small>Computer Science undergraduate · Software development enthusiast</small></div>
       <div className="cv4-portrait-controls"><button type="button" aria-pressed={!original} onClick={()=>onToggle(false)}>Technical sketch</button><button type="button" aria-pressed={original} onClick={()=>onToggle(true)}>Original photo</button></div>
-      <a className="cv4-portrait-top" href="#home">Back to home <span aria-hidden="true">↑</span></a>
     </div>
   </aside>;
 }
@@ -124,11 +165,58 @@ const fields = [
   {name:"subject", label:"Subject", placeholder:"Project or collaboration", type:"text", maxLength:150},
 ];
 
+// Use the same storage key and event as the Home / About / Skills theme switch.
+const portfolioThemeKey = "portfolio-home-aurora-theme";
+function readPortfolioTheme() {
+  if (typeof window === "undefined") return "night";
+  const current = document.getElementById("home")?.getAttribute("data-home-theme");
+  if (current === "day" || current === "night") return current;
+  try { return window.localStorage.getItem(portfolioThemeKey) === "day" ? "day" : "night"; }
+  catch { return "night"; }
+}
+function usePortfolioTheme() {
+  const [theme, setTheme] = useState(readPortfolioTheme);
+  useEffect(() => {
+    const sync = event => {
+      if (event.type === "storage") {
+        if (event.key !== portfolioThemeKey && event.key !== null) return;
+        setTheme(event.newValue === "day" ? "day" : "night");
+      } else {
+        setTheme(event.detail === "day" || event.detail === "night" ? event.detail : readPortfolioTheme());
+      }
+    };
+    window.addEventListener("portfolio-theme-change", sync);
+    window.addEventListener("storage", sync);
+    setTheme(readPortfolioTheme());
+    return () => {
+      window.removeEventListener("portfolio-theme-change", sync);
+      window.removeEventListener("storage", sync);
+    };
+  }, []);
+  return theme;
+}
+
 export default function Contact() {
+  const theme = usePortfolioTheme();
   const sectionRef = useRef(null);
   const submitLock = useRef(false);
   const [form, setForm] = useState(initialForm);
   const [sending, setSending] = useState(false);
+  const [copyNotice, setCopyNotice] = useState("");
+  async function copyEmail() {
+    try {
+      if (!navigator.clipboard?.writeText) throw new Error("Clipboard unavailable");
+      await navigator.clipboard.writeText(contactConfig.email);
+      setCopyNotice("Email copied to clipboard.");
+    } catch {
+      setCopyNotice("Copy unavailable. Select the email address and copy it manually.");
+    }
+  }
+  function openEmailDraft() {
+    const body = `${form.message.trim()}\n\nFrom: ${form.fullName.trim()}\nEmail: ${form.email.trim()}${form.phone.trim() ? `\nPhone: ${form.phone.trim()}` : ""}`;
+    window.location.href = `mailto:${contactConfig.email}?subject=${encodeURIComponent(form.subject.trim() || "Portfolio enquiry")}&body=${encodeURIComponent(body)}`;
+    setNotice({type:"info", text:"An email draft was requested. Please send it from your email app. No message has been submitted yet."});
+  }
   const [notice, setNotice] = useState(null);
   const [paused, setPaused] = useState(false);
   const [originalPortrait, setOriginalPortrait] = useState(false);
@@ -158,25 +246,41 @@ export default function Contact() {
     event.preventDefault();
     if (submitLock.current) return;
     if (completed !== 4) {setNotice({type:"error", text:"Please enter a valid name, email, subject and message of at least five characters."}); return;}
+    if (!emailConfigured) { openEmailDraft(); return; }
     submitLock.current = true;
     setSending(true); setNotice(null);
+    const controller = new AbortController();
+    const timeout = window.setTimeout(() => controller.abort(), 20000);
     try {
-      const response = await fetch(`${apiRoot.replace(/\/$/, "")}/contact`, {
-        method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(form),
+      const response = await fetch(formEndpoint, {
+        method: "POST", headers: {"Content-Type": "application/json", Accept: "application/json"},
+        body: JSON.stringify(Object.fromEntries(Object.entries(form).map(([key,value]) => [key,value.trim()]))),
+        signal: controller.signal,
       });
       const result = await response.json().catch(() => null);
-      if (!response.ok) throw new Error(result?.message || "Unable to send your message. Please try again later.");
-      // The original Express endpoint confirms saved messages with HTTP 201 + JSON.
-      if (response.status !== 201 || typeof result?.message !== "string") throw new Error("The server did not confirm receipt. Check the contact API configuration or contact me directly by email.");
-      setNotice({type:"success", text:"Thank you! Your message has been received."});
+      if (!response.ok || result?.ok !== true) throw new Error("The form service did not confirm your submission. Please retry or email me directly.");
+      setNotice({type:"success", text:"Thank you! Your message was accepted by the email form service."});
       setForm(initialForm);
     } catch (error) {
-      setNotice({type:"error", text:error instanceof TypeError ? "Could not reach the contact server. Please try again or use my email address." : error.message});
-    } finally {submitLock.current = false; setSending(false);}
+      setNotice({type:"error", text:error.name === "AbortError" ? "The request timed out. Delivery is unconfirmed; email me directly if needed." : error instanceof TypeError ? "Could not reach the email form service. Please try again or email me directly." : error.message});
+    } finally {window.clearTimeout(timeout); submitLock.current = false; setSending(false);}
   }
   const stage = notice?.type === "success" ? 3 : sending ? 2 : completed === 4 ? 1 : 0;
-  return <section id="contact" ref={sectionRef} className={`page-section contact-section cv4${paused ? " cv4-paused" : ""}`} aria-labelledby="contact-heading">
-    <div className="cv4-backdrop" aria-hidden="true"><div className="cv4-grid"/><div className="cv4-aurora"/><svg className="cv4-circuits" viewBox="0 0 1200 900" preserveAspectRatio="none"><path d="M0 90H135L215 170H370L435 235H520M1200 100H1050L965 185H850M0 715H185L260 640H390M1200 770H1050L960 680H815"/><path className="cv4-packets" d="M0 90H135L215 170H370L435 235H520M1200 100H1050L965 185H850M0 715H185L260 640H390M1200 770H1050L960 680H815"/></svg>{Array.from({length:12},(_,i)=><i key={i} className="cv4-particle" style={{left:`${(i*37+11)%100}%`,top:`${(i*29+7)%100}%`,"--i":i}}/>)}</div>
+  return <section id="contact" data-contact-theme={theme} ref={sectionRef} className={`page-section contact-section cv4 ${theme === "day" ? "cv6-light" : "cv6-night"}${paused ? " cv4-paused" : ""}`} aria-labelledby="contact-heading">
+    <div className="cv4-backdrop" aria-hidden="true">
+      <div className="cv4-grid"/>
+      <div className="cv4-aurora"/>
+      <div className="cv7-ambient cv7-ambient-one"/>
+      <div className="cv7-ambient cv7-ambient-two"/>
+      <div className="cv7-dot-grid"/>
+      <svg className="cv4-circuits" viewBox="0 0 1200 900" preserveAspectRatio="none">
+        {contactCircuitPaths.map((path, i) => <g key={i}>
+          <path d={path}/>
+          <path className="cv4-packets cv7-signal" d={path} pathLength="100" style={{"--signal-delay": `${-i * 1.7}s`, "--signal-duration": `${8 + i % 4 * 2}s`}}/>
+        </g>)}
+      </svg>
+      {contactBackgroundDots.map((dot, i) => <i key={i} className="cv4-particle cv7-particle" style={dot}/>)}
+    </div>
     <div className="cv4-shell">
       <header className="cv4-header"><div><span className="cv4-kicker"><i/> GET IN TOUCH / CONTACT</span><h2 id="contact-heading">Great ideas begin<br/>with a <span>conversation.</span></h2><p>Have a project in mind, a question, or an idea worth exploring? Let's connect and turn it into something meaningful.</p></div><button type="button" className="cv4-pause" onClick={()=>setPaused(p=>!p)} aria-pressed={paused}><span aria-hidden="true">{paused ? "▶" : "Ⅱ"}</span> {paused ? "Resume effects" : "Pause effects"}</button></header>
       <div className="cv4-layout">
@@ -186,26 +290,33 @@ export default function Contact() {
             const href = detail.icon === "phone" ? `tel:${detail.value.replace(/[^+\d]/g, "")}` : detail.icon === "email" ? `mailto:${detail.value}` : null;
             const body = <><span className="cv4-channel-icon"><ContactIcon icon={detail.icon}/></span><span className="cv4-channel-text"><small>{detail.label}</small><strong>{detail.value}</strong></span><span className="cv4-channel-arrow" aria-hidden="true">{href ? "↗" : "◎"}</span></>;
             return href ? <a key={detail.label} href={href} className="cv4-channel" style={{"--i":i}}>{body}</a> : <div key={detail.label} className="cv4-channel" style={{"--i":i}}>{body}</div>;
-          })}</div>
+          })}
+          <button type="button" className="cv6-copy" onClick={copyEmail}><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg> Copy email address</button>
+          <p className="cv6-copy-status" role="status" aria-live="polite">{copyNotice}</p>
+          <div className="cv6-social-heading cv4-section-label">CONNECT ONLINE</div>
+          <div className="cv6-socials">{profiles.filter(profile=>/^https:\/\//i.test(profile.url)).map(profile=><a key={profile.name} href={profile.url} target="_blank" rel="noopener noreferrer"><span aria-hidden="true">{profile.symbol === "github" ? <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.86c-2.78.6-3.37-1.18-3.37-1.18-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02A9.6 9.6 0 0 1 12 6.82c.85 0 1.71.12 2.51.34 1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.93.36.31.68.92.68 1.85v2.76c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg> : "in"}</span>{profile.name}<b aria-hidden="true">↗</b></a>)}</div>
+          </div>
         </div>
         <div className="cv4-form-card" onPointerMove={spotlight}>
           <div className="cv4-topline" aria-hidden="true"/>
-          <div className="cv4-form-header"><span className="cv4-section-label">02 / MESSAGE COMPOSER</span><h3>Let's build <span>something.</span></h3><p>Tell me about your idea. All fields except phone are required.</p></div>
+          <div className="cv4-form-header"><span className="cv4-section-label">02 / MESSAGE COMPOSER</span><h3>Let's build <span>something.</span></h3><p>Tell me about your idea. All fields except phone are required.</p><p className="cv6-delivery-note">{emailConfigured ? "Messages are submitted through Formspree, a third-party email form service." : "Send via your email app while the online form is being configured."}</p></div>
           <form onSubmit={submit} className="cv4-form">
             <div className="cv4-readiness"><div><span>Message readiness</span><strong>{completed}/4 fields</strong></div><div role="progressbar" aria-label="Required fields completed" aria-valuemin={0} aria-valuemax={4} aria-valuenow={completed} className="cv4-progress">{[0,1,2,3].map(i=><span key={i} className={i<completed?"cv4-filled":""}/>)}</div></div>
             <div className="cv4-fields">{fields.map(field=><label key={field.name} className={`cv4-field${valid[field.name] ? " cv4-valid" : ""}`}><span>{field.label}{valid[field.name] && <i aria-hidden="true">✓</i>}</span><input name={field.name} type={field.type} placeholder={field.placeholder} autoComplete={field.autoComplete} maxLength={field.maxLength} required={field.name!=="phone"} disabled={sending} value={form[field.name]} onChange={update}/><b aria-hidden="true"/></label>)}</div>
             <label className={`cv4-field cv4-message${valid.message ? " cv4-valid" : ""}`}><span>Your message {valid.message && <i aria-hidden="true">✓</i>}</span><textarea name="message" placeholder="Share a few details about your project..." required minLength={5} maxLength={5000} disabled={sending} value={form.message} onChange={update}/><b aria-hidden="true"/><small>{form.message.length} / 5000</small></label>
-            <button type="submit" className="cv4-send" disabled={sending}><span>{sending ? "Sending message…" : "Send message"}</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 11L21 3L13 21L10 14L3 11ZM10 14L21 3" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round"/></svg></button>
+            <button type="submit" className="cv4-send" disabled={sending}><span>{sending ? "Sending message…" : emailConfigured ? "Send message" : "Open email draft"}</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 11L21 3L13 21L10 14L3 11ZM10 14L21 3" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round"/></svg></button>
+            {emailConfigured && <button type="button" className="cv6-draft" disabled={sending} onClick={openEmailDraft}>Use my email app instead ↗</button>}
             <div role="status" aria-live="polite" className={`cv4-notice${notice ? ` cv4-${notice.type}` : ""}`}>{notice?.text || ""}</div>
           </form>
-          <div className="cv4-route"><div className="cv4-section-label">MESSAGE JOURNEY</div><ol aria-label="Message journey">{["Compose","Ready","Send","Received"].map((step,i)=><li key={step} className={`${i<=stage?"cv4-stage-on":""}${i===stage?" cv4-stage-current":""}`} aria-current={i===stage?"step":undefined}><span>{String(i+1).padStart(2,"0")}</span><small>{step}</small></li>)}</ol>{notice?.type === "error" && <p>Delivery was not confirmed. Please try again.</p>}</div>
+          <div className="cv4-route"><div className="cv4-section-label">MESSAGE JOURNEY</div><ol aria-label="Message journey">{(emailConfigured ? ["Compose","Ready","Send","Accepted"] : ["Compose","Ready","Email app","Send there"]).map((step,i)=><li key={step} className={`${i<=stage?"cv4-stage-on":""}${i===stage?" cv4-stage-current":""}`} aria-current={i===stage?"step":undefined}><span>{String(i+1).padStart(2,"0")}</span><small>{step}</small></li>)}</ol>{notice?.type === "error" && <p>Delivery was not confirmed. Please try again.</p>}</div>
         </div>
       </div>
       <TechnicalPortrait original={originalPortrait} onToggle={setOriginalPortrait} onPointerMove={spotlight}/>
-      <footer className="cv4-copyright">
-        <p>© 2026 Dumindu Dinusara. All rights reserved.</p>
+      <footer className="cv4-copyright cv6-footer">
+        <div className="cv6-footer-top"><div><strong>Dumindu Dinusara</strong><p>Design. Code. Innovate.</p></div><button type="button" className="cv6-back-top" onClick={()=>{ if (window.location.hash !== "#home") window.location.hash = "home"; window.requestAnimationFrame(()=>window.requestAnimationFrame(()=>{const home=document.getElementById("home");if(home) home.scrollIntoView({behavior:"auto",block:"start"}); else window.scrollTo({top:0,behavior:"auto"});}));}}>Back to top <span aria-hidden="true">↑</span></button></div>
+        <nav className="cv6-footer-nav" aria-label="Footer navigation">{footerLinks.map(label=><a key={label} href={`#${label.toLowerCase()}`} onClick={label === "Contact" ? event=>{event.preventDefault();scrollToContactTop();} : undefined}>{label}</a>)}</nav>
+        <p className="cv6-copyright-line">© 2026 Dumindu Dinusara. All rights reserved.</p>
       </footer>
     </div>
   </section>;
 }
-
