@@ -1,7 +1,7 @@
 /* About V4 — all styles are restricted to this section. */
 .page-section.about-green-v3 {
-  --ag: #b6f98a;
-  --ag-bright: #e0ffc7;
+  --ag: #39ff14;
+  --ag-bright: #39ff14;
   --ag-muted: #a9bdad;
   --glow-x: 50%; --glow-y: 50%;
   position: relative; isolation: isolate; overflow: hidden;
