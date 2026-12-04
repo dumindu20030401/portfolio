@@ -36,7 +36,7 @@
 .about-green-v3 .ag-layout { display: grid; grid-template-columns: minmax(0, 1.02fr) minmax(0, 1fr); gap: clamp(30px, 4.8vw, 72px); align-items: start; }
 .about-green-v3 .about-left { min-width: 0; max-width: none; display: flex; flex-direction: column; align-items: flex-start; gap: 17px; text-align: left; }
 .about-green-v3 .about-heading { font-size: clamp(35px, 4.2vw, 61px); line-height: 1.13; font-weight: 800; letter-spacing: -.045em; color: #f4faf1; margin: 0 0 4px; }
-.about-green-v3 .about-heading-italic { display: block; color: var(--ag); font-style: normal; font-weight: 800; background: linear-gradient(105deg, #9cec68 15%, #e2ffcc 45%, #b6f98a 62%, #8ee7a4 90%); background-size: 230% auto; background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent; animation: ag-text 6s ease-in-out infinite alternate; }
+.about-green-v3 .about-heading-italic { display: block; color: var(--ag); font-style: normal; font-weight: 800; background: linear-gradient(105deg, #ee8721 15%, #e2ffcc 45%, #b6f98a 62%, #8ee7a4 90%); background-size: 230% auto; background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent; animation: ag-text 6s ease-in-out infinite alternate; }
 .about-green-v3 .ag-intro { color: var(--ag-bright); font-weight: 600; font-size: 16px; line-height: 1.55; margin: 0; }
 .about-green-v3 .about-para { color: #c4d1c6; font-size: 14.5px; line-height: 1.8; margin: 0; }
 .about-green-v3 .ag-topics { display: flex; flex-wrap: wrap; gap: 8px; }
