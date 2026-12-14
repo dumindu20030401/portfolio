@@ -1,6 +1,6 @@
 /* Scoped animations: this file supplements your existing src/styles.css. */
 .home.hero-enhanced {
-  --hero-accent: #58ef06;
+  --hero-accent: #7ffa66;
   --hero-ink: #1f242d;
   --hero-muted: #b8c2c7;
   position: relative;
@@ -28,8 +28,8 @@
   z-index: -2;
   pointer-events: none;
   background:
-    radial-gradient(ellipse at 78% 44%, rgba(124, 240, 61, 0.14), transparent 31%),
-    radial-gradient(ellipse at 8% 72%, rgba(124, 240, 61, 0.06), transparent 30%);
+    radial-gradient(ellipse at 78% 44%, rgba(127, 250, 102, 0.14), transparent 31%),
+    radial-gradient(ellipse at 8% 72%, rgba(127, 250, 102, 0.06), transparent 30%);
   animation: heroAmbient 13s ease-in-out infinite alternate;
 }
 
@@ -56,9 +56,9 @@
   border-radius: 50%;
   pointer-events: none;
   background: var(--hero-accent);
-  box-shadow: -70px 88px 0 -3px rgba(124, 240, 61, .6),
-    40px 180px 0 -4px rgba(124, 240, 61, .5),
-    -210px 270px 0 -4px rgba(124, 240, 61, .3);
+  box-shadow: -70px 88px 0 -3px rgba(127, 250, 102, .6),
+    40px 180px 0 -4px rgba(127, 250, 102, .5),
+    -210px 270px 0 -4px rgba(127, 250, 102, .3);
   opacity: .6;
   animation: heroStarDrift 7s ease-in-out infinite alternate;
 }
@@ -92,12 +92,12 @@
   border: 1px solid rgba(182,249,138,.42);
   border-radius: 9px;
   background: linear-gradient(145deg, rgba(182,249,138,.13), rgba(182,249,138,.025));
-  color: #7ffa66;
+  color: #39ff14;
   box-shadow: 0 0 15px rgba(182,249,138,.09), inset 0 0 12px rgba(182,249,138,.05);
   animation: heroCreativeChipGlow 3.8s ease-in-out infinite;
 }
 .home.hero-enhanced .hero-creative-words { min-width: 0; line-height: 1.55; }
-.home.hero-enhanced .hero-creative-words strong { color: #7ffa66; font-weight: 700; }
+.home.hero-enhanced .hero-creative-words strong { color: #39ff14; font-weight: 700; }
 .home.hero-enhanced .hero-creative-signal {
   display: block;
   position: relative;
@@ -237,7 +237,7 @@
 
 .home.hero-enhanced .hero-button-primary:hover {
   color: #17201a;
-  background: #7ffa66;
+  background: #39ff14;
   box-shadow: 0 10px 32px rgba(124, 240, 61, .26);
 }
 
@@ -573,7 +573,7 @@
 .home.hero-enhanced.hero-advanced .hero-aurora-two {
   left: -17%;
   bottom: -30%;
-  background: #20b579;
+  background: #39ff14;
   opacity: .09;
   animation-delay: -8s;
   animation-duration: 19s;
@@ -710,7 +710,7 @@
   height: 7px;
   width: 7px;
   border-radius: 50%;
-  background: #7ffa66;
+  background: #7ff03d;
   box-shadow: 0 0 13px rgba(124, 240, 61, .65);
 }
 .home.hero-enhanced.hero-advanced .hero-orbit span {
