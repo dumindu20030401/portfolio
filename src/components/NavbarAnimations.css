@@ -1,7 +1,7 @@
 /* Animated navbar: additive styles for the existing src/styles.css.
    Green accent matches the V4 Home section. No extra libraries. */
 .navbar.nav-animated {
-  --nav-accent: #7cf03d;
+  --nav-accent: #39ff14;
   --nav-bg: rgba(24, 29, 36, 0.76);
   visibility: visible;
   opacity: 1;
@@ -91,7 +91,7 @@
 .navbar.nav-animated ul li a::after {
   height: 2px;
   bottom: -4px;
-  background: linear-gradient(90deg, rgba(124, 240, 61, 0.5), #7cf03d, rgba(124, 240, 61, 0.5));
+  background: linear-gradient(90deg, rgba(124, 240, 61, 0.5), #39ff14, rgba(124, 240, 61, 0.5));
   box-shadow: 0 0 10px rgba(124, 240, 61, 0.35);
   transform-origin: center;
   transition: width 330ms cubic-bezier(.22,1,.36,1);
@@ -101,7 +101,7 @@
 }
 .navbar.nav-animated a:focus-visible,
 .nav-menu-toggle:focus-visible {
-  outline: 2px solid var(--nav-accent, #7cf03d);
+  outline: 2px solid var(--nav-accent, #39ff14);
   outline-offset: 6px;
 }
 

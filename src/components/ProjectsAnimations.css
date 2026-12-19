@@ -65,8 +65,8 @@
   animation: showcase-pill-glow 4.5s ease-in-out infinite;
 }
 #projects.showcase-motion .showcase-header h2 span {
-  color: #b6f98a;
-  background: linear-gradient(100deg, #b6f98a 20%, #e0ffc7 48%, #b6f98a 76%);
+  color: #39ff14;
+  background: linear-gradient(100deg, #39ff14 20%, #e0ffc7 48%, #39ff14 76%);
   background-size: 240% 100%;
   background-clip: text;
   -webkit-background-clip: text;
@@ -243,7 +243,7 @@
 
 /* V3 — Aurora project archive. Visible-by-default, section-scoped. */
 #projects.showcase-v3 {
-  --pv3-accent: #b6f98a; --pv3-highlight: #e0ffc7; --pv3-muted: #a9bdad;
+  --pv3-accent: #39ff14; --pv3-highlight: #e0ffc7; --pv3-muted: #a9bdad;
   color: #f0f7ef;
   background: radial-gradient(ellipse at 84% 18%, #1c3525 0%, transparent 50%), #0d1713;
   padding: clamp(86px, 7.5vw, 124px) clamp(20px, 6vw, 90px) 74px;
@@ -357,9 +357,9 @@
   min-height: 44px;
   margin-top: 9px;
   padding: 11px 13px;
-  border: 1px solid #b6f98a;
+  border: 1px solid #39ff14;
   border-radius: 9px;
-  background: #b6f98a;
+  background: #39ff14;
   color: #142417;
   font: inherit;
   font-size: 13px;
@@ -371,10 +371,10 @@
   transition: background .25s ease, box-shadow .25s ease, transform .25s ease;
 }
 #projects.showcase-v3 .pv5-website-button svg { flex-shrink: 0; }
-#projects.showcase-v3 a.pv5-website-button:hover { background:#e0ffc7; color:#142417; box-shadow:0 0 20px #b6f98a35; transform:translateY(-2px); }
+#projects.showcase-v3 a.pv5-website-button:hover { background:#39ff14; color:#142417; box-shadow:0 0 20px #b6f98a35; transform:translateY(-2px); }
 #projects.showcase-v3 .pv5-website-button.is-pending {
   background:#192a20;
-  color:#b3c9b7;
+  color:#39ff14;
   border-color:#b6f98a38;
   cursor:not-allowed;
   opacity:1;

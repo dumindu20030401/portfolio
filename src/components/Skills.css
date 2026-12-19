@@ -1,8 +1,8 @@
 /* Practical Toolkit V6. Scoped to Skills, with the shared Home/About theme. */
 #skills.skills-toolkit-v6 {
-  --sk-accent:#b6f98a; --sk-ink:#f0f7ef; --sk-muted:#b9ccbd; --sk-bg:#0d1713;
+  --sk-accent:#39ff14; --sk-ink:#f0f7ef; --sk-muted:#b9ccbd; --sk-bg:#0d1713;
   --sk-surface:#17291f; --sk-raised:#1d3326; --sk-line:#3b5742; --sk-chip:#233c2a;
-  --sk-familiar:#b5dcec; --sk-learning:#e9d5a2; --sk-solid:#14251a;
+  --sk-familiar:#5abdeb; --sk-learning:#f5f543; --sk-solid:#14251a;
   position:relative; isolation:isolate; overflow:hidden; width:100%; min-height:100vh; height:auto;
   padding:clamp(90px,8vw,124px) clamp(18px,5vw,84px) 66px; color:var(--sk-ink);
   background:linear-gradient(to bottom,var(--sk-bg),transparent 150px),radial-gradient(ellipse at 82% 13%,#223b2a,transparent 52%),var(--sk-bg);
