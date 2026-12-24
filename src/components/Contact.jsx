@@ -129,7 +129,7 @@ function TechnicalPortrait({ original, onToggle, onPointerMove }) {
             <feComponentTransfer><feFuncR type="linear" slope="2.5"/><feFuncG type="linear" slope="3.4"/><feFuncB type="linear" slope="1.8"/></feComponentTransfer>
           </filter>
           <linearGradient id="cv4-portrait-fade" x1="0" x2="0" y1="0" y2="1"><stop offset="65%" stopColor="#0b1a12" stopOpacity="0"/><stop offset="100%" stopColor="#0b1a12"/></linearGradient>
-          <linearGradient id="cv4-portrait-scan" x1="0" x2="0" y1="0" y2="1"><stop stopColor="#b6f98a" stopOpacity="0"/><stop offset=".96" stopColor="#b6f98a" stopOpacity=".22"/><stop offset="1" stopColor="#e0ffc7" stopOpacity=".9"/></linearGradient>
+          <linearGradient id="cv4-portrait-scan" x1="0" x2="0" y1="0" y2="1"><stop stopColor="#39ff14" stopOpacity="0"/><stop offset=".96" stopColor="#39ff14" stopOpacity=".22"/><stop offset="1" stopColor="#e0ffc7" stopOpacity=".9"/></linearGradient>
         </defs>
         <rect width="420" height="400" fill="url(#cv4-portrait-grid)"/>
         <g className="cv4-portrait-orbit" fill="none" stroke="#b6f98a"><circle cx="210" cy="163" r="151" strokeOpacity=".27" strokeDasharray="2 7"/><circle cx="210" cy="163" r="158" strokeOpacity=".6" strokeDasharray="32 110 8 190 18 180"/><circle cx="210" cy="5" r="3" fill="#b6f98a"/></g>
@@ -143,7 +143,7 @@ function TechnicalPortrait({ original, onToggle, onPointerMove }) {
           <g className="cv4-portrait-scanner"><rect x="78" y="22" width="264" height="54" fill="url(#cv4-portrait-scan)"/><path d="M78 76H342" stroke="#e0ffc7" strokeWidth="1.4"/></g>
         </g>
         <g className="cv4-portrait-wires" fill="none" stroke="#b6f98a" strokeOpacity=".55" strokeWidth="1.1"><path d="M9 73H45L78 106M9 291H45L78 258M342 106L375 73H411M342 258L375 291H411"/><path className="cv4-packets" d="M9 73H45L78 106M9 291H45L78 258M342 106L375 73H411M342 258L375 291H411"/><path d="M70 48V15H104M316 15H350V48M70 352V385H104M316 385H350V352" strokeWidth="2"/></g>
-        <g fill="#b6f98a" fontSize="8" fontFamily="monospace"><text x="9" y="64">01 /</text><text x="411" y="64" textAnchor="end">/ 02</text><text x="9" y="308">03 /</text><text x="411" y="308" textAnchor="end">/ 04</text><text x="210" y="367" textAnchor="middle" letterSpacing="2">{original ? "PHOTO MODE" : "BLUEPRINT MODE"}</text></g>
+        <g fill="#39ff14" fontSize="8" fontFamily="monospace"><text x="9" y="64">01 /</text><text x="411" y="64" textAnchor="end">/ 02</text><text x="9" y="308">03 /</text><text x="411" y="308" textAnchor="end">/ 04</text><text x="210" y="367" textAnchor="middle" letterSpacing="2">{original ? "PHOTO MODE" : "BLUEPRINT MODE"}</text></g>
       </svg>
       <div className="cv4-portrait-bottom"><span>PHOTO-BASED / SVG RENDER</span><span className="cv4-portrait-bars" aria-hidden="true">{[0,1,2,3,4,5,6].map(i=><i key={i} style={{"--i":i,"--h":`${9+(i*7)%17}px`}}/>)}</span></div>
     </div>
@@ -151,7 +151,7 @@ function TechnicalPortrait({ original, onToggle, onPointerMove }) {
       <span className="cv4-section-label">03 / DIGITAL SIGNATURE</span>
       <h3 id="cv4-portrait-heading">Behind the code.<br/><span>Beyond the screen.</span></h3>
       <p>Thanks for exploring my portfolio. I enjoy connecting technology, creativity, and problem-solving to build meaningful digital experiences.</p>
-      <div className="cv4-portrait-name"><strong>Dumindu Dinusara</strong><small>Computer Science undergraduate · Software development enthusiast</small></div>
+      <div className="cv4-portrait-name"><strong>Dumindu Dinusara</strong><small>Computer Science undergraduate · Full-stack web developer</small></div>
       <div className="cv4-portrait-controls"><button type="button" aria-pressed={!original} onClick={()=>onToggle(false)}>Technical sketch</button><button type="button" aria-pressed={original} onClick={()=>onToggle(true)}>Original photo</button></div>
     </div>
   </aside>;
@@ -282,7 +282,7 @@ export default function Contact() {
       {contactBackgroundDots.map((dot, i) => <i key={i} className="cv4-particle cv7-particle" style={dot}/>)}
     </div>
     <div className="cv4-shell">
-      <header className="cv4-header"><div><span className="cv4-kicker"><i/> GET IN TOUCH / CONTACT</span><h2 id="contact-heading">Great ideas begin<br/>with a <span>conversation.</span></h2><p>Have a project in mind, a question, or an idea worth exploring? Let's connect and turn it into something meaningful.</p></div><button type="button" className="cv4-pause" onClick={()=>setPaused(p=>!p)} aria-pressed={paused}><span aria-hidden="true">{paused ? "▶" : "Ⅱ"}</span> {paused ? "Resume effects" : "Pause effects"}</button></header>
+      <header className="cv4-header"><div><span className="cv4-kicker"><i/> GET IN TOUCH / CONTACT</span><h2 id="contact-heading">Great ideas begin<br/><span>with a conversation.</span></h2><p>Have a project in mind, a question, or an idea worth exploring? Let's connect and turn it into something meaningful.</p></div><button type="button" className="cv4-pause" onClick={()=>setPaused(p=>!p)} aria-pressed={paused}><span aria-hidden="true">{paused ? "▶" : "Ⅱ"}</span> {paused ? "Resume effects" : "Pause effects"}</button></header>
       <div className="cv4-layout">
         <div className="cv4-left">
           <SignalConsole sending={sending} notice={notice} completed={completed}/>

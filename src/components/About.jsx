@@ -242,7 +242,7 @@ export default class About extends React.Component {
           <div className="ag-layout">
             <div className="about-left ag-reveal" style={{'--delay':'0ms'}}>
               <h2 id="about-heading" className="about-heading">Curiosity into code.<span className="about-heading-italic">Ideas into impact.</span></h2>
-              <p className="ag-intro">Computer Science undergraduate · Aspiring software developer</p>
+              <p className="ag-intro">Computer Science undergraduate · Full-stack web developer</p>
               <p className="about-para">I'm Dumindu Dinusara, a Computer Science undergraduate at UCSC, Sri Lanka. I enjoy building user-focused applications and exploring how software can be more reliable and secure.</p>
               <div className="ag-profile-facts"><div><span>EDUCATION</span><strong>Computer Science · UCSC</strong></div><div><span>FOCUS</span><strong>Software development &amp; cybersecurity</strong></div><div><span>LOCATION</span><strong>Sri Lanka</strong></div></div>
               <div className="ag-topics" aria-label="Areas of interest">
